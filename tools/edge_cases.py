@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "reference"))
 import kle  # noqa: E402
 
 SEED = 7
-TRIES = 20000
+TRIES = 200000
 PER_RULE = 2
 
 # (section of the specification, the rule, the code that implements it, how to break it)
@@ -43,6 +43,9 @@ RULES = [
     ("5.5", "the syllable is normalized to NFC", '        s = unicodedata.normalize("NFC", s)', "        pass"),
     ("5.5", "a shape that needs a sign is malformed without one", "        valid = not (self.needs_sign and not self.signed)", "        valid = True"),
     ("5.5", "2 vowel signs are malformed", "        valid = valid and vowel_signs <= 1", "        valid = valid"),
+    ("5.5", "sign joins join vowel sign parts typed apart", "            signs = signs.replace(joined, sign)", "            pass"),
+    ("5.5", "a vowel sign with a virama is malformed", "        valid = valid and not (self.virama and vowel_signs)", "        valid = valid"),
+    ("5.5", "a repeated modifier is malformed", '        valid = valid and not any(a == b and char_class(a) == "modifier" for a, b in zip(self.mods, self.mods[1:]))', "        valid = valid"),
     ("5.5", "marks on a vowel letter are malformed", "        valid = valid and not (on_vowel and (self.arka or self.signed or self.ottus))", "        valid = valid"),
     ("5.5", "the malformed range includes the rejected codes", "        out.append(s + syllable.rejected)\n        if not valid:\n            malformed.append((start, length()))", "        out.append(s)\n        if not valid:\n            malformed.append((start, length()))\n        out.append(syllable.rejected)"),
     ("5.6", "zero as anusvara", '                if zero_as_anusvara and c == "0" and starts', '                if False and c == "0" and starts'),
@@ -52,7 +55,7 @@ RULES = [
     ("5.6", "passing characters are not reported", "                if not is_passing(c):", "                if True:"),
     ("3.3", "only syllables are normalized", '    return Result("".join(out), unknown, malformed)', '    return Result(unicodedata.normalize("NFC", "".join(out)), unknown, malformed)'),
     ("5.2", "every white-space code starts no match outside a syllable", "if match and is_white_space(code_char(codes[i])) and syllable is None:", "if match and codes[i] == 0x20 and syllable is None:"),
-    ("5.5", "modifiers come after the virama", '        s += letter[end:] + self.signs + (VIRAMA if self.virama else "") + self.mods', '        s += letter[end:] + self.signs + self.mods + (VIRAMA if self.virama else "")'),
+    ("5.5", "modifiers come after the virama", '        s += letter[end:] + signs + (VIRAMA if self.virama else "") + self.mods', '        s += letter[end:] + signs + self.mods + (VIRAMA if self.virama else "")'),
     ("5.6", "the zero lookahead skips the white-space refusal", "            nxt = table.longest_entry(codes, i + 1)", "            nxt = None if i + 1 < len(codes) and is_white_space(code_char(codes[i + 1])) else table.longest_entry(codes, i + 1)"),
     ("5.6", "a vowel sign counts as a letter character", '    return char_class(c) in ("vowel", "consonant", "vowel-sign")', '    return char_class(c) in ("vowel", "consonant")'),
     ("7.2", "malformed syllables count against a layout", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown), latin, r.text.count(VIRAMA))"),

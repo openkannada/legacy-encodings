@@ -200,17 +200,21 @@ A syllable is closed when another starts, when a `literal` or plain code is writ
 2. the **cluster** of the letter text (below);
 3. the virama and the consonant, for each subscript consonant in order;
 4. the rest of the letter text after the cluster;
-5. its vowel signs in order;
+5. its vowel signs in order, with each sign join of the layout (below) replaced by its sign;
 6. the virama, if it has one;
 7. its modifiers in order.
 
 The **cluster** is the letter text's first character, extended while it is followed by the virama and a consonant. If the cluster then has at least 3 characters and ends in the virama and ರ, that final virama and ರ are left out of the cluster. So subscripts typed after ಕ್ಷಿ join after ಕ್ಷ, while subscripts typed after a letter ending in ್ರ go before it, because Unicode keeps ್ರ last.
 
+A **sign join** is a `sign` entry of 2 or more codes where each code on its own is a `sign` entry with a vowel sign as its value. Its parts are those vowel signs in order, and its sign is the entry's value, when the parts in NFC differ from it. Akruti's `EA BD`, ೆ with ೃ for ೈ, is one. A syllable's vowel signs are kept apart from its subscripts and arkavattu, so the parts join even when a subscript, a space read with the next entry, or the arkavattu was typed between them.
+
 The text is normalized to NFC and written, followed by the rejected codes as their Windows-1252 characters. The syllable is **malformed** when any of these hold:
 
 - its shape needs a sign and it has none;
 - the NFC text has more than 1 vowel sign;
-- its letter text starts with a vowel, and it has an arkavattu, a sign or a subscript.
+- it has a virama and the NFC text has a vowel sign, as in ತೆ್;
+- its letter text starts with a vowel, and it has an arkavattu, a sign or a subscript;
+- the same modifier comes twice in a row in its modifiers, as in ಕಂಂ.
 
 The range of the written syllable, including the rejected codes after it, is reported as malformed.
 

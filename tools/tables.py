@@ -80,8 +80,10 @@ def parse_table(text, name):
     for n, line in enumerate(text.splitlines(), 1):
         where = f"{name}:{n}"
         if line.startswith("#"):
-            if in_header:
-                notes.append(line[1:].strip())
+            note = line[1:].strip()
+            # The SPDX lines license the file; in the JSON notes they would read as its license tags.
+            if in_header and not note.startswith("SPDX-") and (notes or note):
+                notes.append(note)
             continue
         if not line.strip():
             continue
