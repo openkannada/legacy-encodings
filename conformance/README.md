@@ -94,7 +94,7 @@ python3 conformance/differential.py --count 2000 --seed 1 -- python3 reference/a
 
 The Nudi, Akruti, Nudi B-Akshara and Kan-Eng lines are short excerpts of works of the Government of Karnataka. Source credit: Government of Karnataka; each line records the archived URL of its source. They carry no license statement, and neither license of this repository covers them. They are kept, with their sources, for research on and testing of converters, as fair dealing under the Indian Copyright Act, 1957. No page is stored in full.
 
-To ask for an excerpt to be removed, write to support@luminik.io or open an issue.
+To ask for an excerpt to be removed, write to hello@openkannada.org or open an issue.
 
 The Shree-Lipi lines were written for kannadi and are under MIT OR Apache-2.0, like the runner, the edge cases and the other files here. No newspaper text is included.
 

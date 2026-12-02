@@ -37,4 +37,4 @@ Used, not included: the converters, OCR models and fonts the benchmark tools cal
 
 ## Removal requests
 
-To ask for an excerpt to be removed, write to support@luminik.io or open an issue.
+To ask for an excerpt to be removed, write to hello@openkannada.org or open an issue.

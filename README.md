@@ -66,11 +66,11 @@ and list the change in [CHANGELOG.md](CHANGELOG.md).
 
 ## Proposing changes
 
-Open a GitHub issue for a change to the specification, a table entry, a new layout or a new test line. A table change needs evidence: the font file or a rendering of its glyphs, and lines from public documents that use the codes, with their sources (section 10 of the specification). Bugs and sample documents go in issues too; send documents that cannot be public to support@luminik.io. Report security problems as [SECURITY.md](SECURITY.md) says.
+Open a GitHub issue for a change to the specification, a table entry, a new layout or a new test line. A table change needs evidence: the font file or a rendering of its glyphs, and lines from public documents that use the codes, with their sources (section 10 of the specification). Bugs and sample documents go in issues too; send documents that cannot be public to hello@openkannada.org. Report security problems as [SECURITY.md](SECURITY.md) says.
 
 Every commit needs a `Signed-off-by` line (`git commit -s`) under the [Developer Certificate of Origin](https://developercertificate.org/); see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Organizations that want to take part in the specification, such as KAGAPA or a government office, can write to founders@luminik.io.
+Organizations that want to take part in the specification, such as KAGAPA or a government office, can write to hello@openkannada.org.
 
 ## Related
 
@@ -83,4 +83,4 @@ Organizations that want to take part in the specification, such as KAGAPA or a g
 
 The specification and other prose are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt); the tables, schema, tools, tests, reference reader, runner and adapters under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice. The test lines from government documents are short excerpts that neither license covers; [NOTICE.md](NOTICE.md) and [REUSE.toml](REUSE.toml) give the license of every file, and [TRADEMARKS.md](TRADEMARKS.md) covers the names Open Kannada and kannadi.
 
-Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
+Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers. Open Kannada is supported by [DataRavel Inc. (dba Luminik)](https://www.luminik.io).

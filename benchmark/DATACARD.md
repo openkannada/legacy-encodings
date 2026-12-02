@@ -74,4 +74,4 @@ Do not train a converter on these lines and then report its score here.
 
 ## License and removal
 
-The lines are short excerpts of works of the Government of Karnataka with no license statement, kept with their sources for research on and testing of converters, as fair dealing under the Indian Copyright Act, 1957. They are not offered under an open license. To ask for an excerpt to be removed, write to support@luminik.io or open an issue. The tools are under MIT OR Apache-2.0 and this card under CC BY 4.0.
+The lines are short excerpts of works of the Government of Karnataka with no license statement, kept with their sources for research on and testing of converters, as fair dealing under the Indian Copyright Act, 1957. They are not offered under an open license. To ask for an excerpt to be removed, write to hello@openkannada.org or open an issue. The tools are under MIT OR Apache-2.0 and this card under CC BY 4.0.
