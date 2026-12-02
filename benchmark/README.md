@@ -123,4 +123,4 @@ Converter outputs, the intermediate files and the PDFs stay in the scratch folde
 
 ## License
 
-The lines are short excerpts of works of the Government of Karnataka, kept with their sources for research on and testing of converters, as fair dealing under the Indian Copyright Act, 1957 (`LicenseRef-Excerpts`). No page is stored in full; the line images in `review/index.html` are drawn from the excerpts alone. To ask for an excerpt to be removed, write to support@luminik.io or open an issue. The tools are under MIT OR Apache-2.0, and this file and the data card under CC BY 4.0.
+The lines are short excerpts of works of the Government of Karnataka, kept with their sources for research on and testing of converters, as fair dealing under the Indian Copyright Act, 1957 (`LicenseRef-Excerpts`). No page is stored in full; the line images in `review/index.html` are drawn from the excerpts alone. To ask for an excerpt to be removed, write to hello@openkannada.org or open an issue. The tools are under MIT OR Apache-2.0, and this file and the data card under CC BY 4.0.
