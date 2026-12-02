@@ -32,7 +32,7 @@ The benchmark set, by layout. The expected text of each line is the converter ou
 | Kan-Eng | 514 | 17 | 447 | 24 | 43 |
 | **All** | **5,098** | **275** | **4,030** | **445** | **623** |
 
-On the conformance suite, the reference reader and kannadi give the same response to all 3,767 requests and to 82,500 random code sequences, and both conform to section 8 of the specification: 782 test lines (642 from public documents, 140 written for the tests), 64 edge cases and 47 font names ([conformance/RESULTS.md](conformance/RESULTS.md)).
+On the conformance suite, the reference reader and kannadi give the same response to all 3,773 requests and to 82,500 random code sequences, and both conform to section 8 of the specification: 782 test lines (642 from public documents, 140 written for the tests), 70 edge cases and 47 font names ([conformance/RESULTS.md](conformance/RESULTS.md)).
 
 ## Contents
 

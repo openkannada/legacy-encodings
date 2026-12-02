@@ -83,6 +83,21 @@ class Table:
         for e in doc["entries"]:
             self.entries[tuple(int(c, 16) for c in e["codes"])] = e
         self.longest = max(len(k) for k in self.entries)
+        self.joins = self.sign_joins()
+
+    def sign_joins(self):
+        """The parts and sign of each sign join (5.5)."""
+        joins = []
+        for key, e in self.entries.items():
+            if e["kind"] != "sign" or len(key) < 2 or char_class(e["value"][:1] or " ") != "vowel-sign":
+                continue
+            parts = [self.entries.get((c,)) for c in key]
+            if not all(p and p["kind"] == "sign" and p["value"] not in ("", VIRAMA) for p in parts):
+                continue
+            joined = "".join(p["value"] for p in parts)
+            if unicodedata.normalize("NFC", joined) != e["value"]:
+                joins.append((joined, e["value"]))
+        return joins
 
     def longest_entry(self, codes, i):
         """The entry with the most codes that equal the codes at i (5.2)."""
@@ -147,7 +162,7 @@ class Syllable:
             return True
         return False
 
-    def text(self):
+    def text(self, joins=()):
         """The syllable's text and whether it is well formed (5.5)."""
         letter = self.letter
         end = 1 if letter else 0
@@ -157,13 +172,18 @@ class Syllable:
             end -= 2
         s = (RA + VIRAMA if self.arka else "") + letter[:end]
         s += "".join(VIRAMA + o for o in self.ottus)
-        s += letter[end:] + self.signs + (VIRAMA if self.virama else "") + self.mods
+        signs = self.signs
+        for joined, sign in joins:
+            signs = signs.replace(joined, sign)
+        s += letter[end:] + signs + (VIRAMA if self.virama else "") + self.mods
         s = unicodedata.normalize("NFC", s)
         vowel_signs = sum(char_class(c) == "vowel-sign" for c in s)
         on_vowel = bool(letter) and char_class(letter[0]) == "vowel"
         valid = not (self.needs_sign and not self.signed)
         valid = valid and vowel_signs <= 1
+        valid = valid and not (self.virama and vowel_signs)
         valid = valid and not (on_vowel and (self.arka or self.signed or self.ottus))
+        valid = valid and not any(a == b and char_class(a) == "modifier" for a, b in zip(self.mods, self.mods[1:]))
         return s, valid
 
 
@@ -191,7 +211,7 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
         nonlocal syllable
         if syllable is None:
             return
-        s, valid = syllable.text()
+        s, valid = syllable.text(table.joins)
         start = length()
         out.append(s + syllable.rejected)
         if not valid:

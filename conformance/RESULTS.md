@@ -2,9 +2,11 @@
 
 Measured on 17 November 2026 with the cases copied from kannadi e350d5d and the tables and adapter at kannadi c786820. Between those commits, kannadi's tables changed only in their license comment lines, and its test lines only for Shree-Lipi. Rerun on 18 November 2026 with the adapter at kannadi fded282, which passes Unicode Kannada through (section 3.2): the reference reader and kannadi still give the same response to all 3,767 requests and to 16,500 random sequences, and both still conform. Every input is glyph codes, so the new rule is not exercised.
 
+Rerun on 2 December 2026 with the tables and adapter at kannadi 24ccf0a: sign joins and 2 new malformed cases (section 5.5), a Kan-Eng ಯೆ on either circle and 4 Akruti rows for subscripts typed after a space. The edge cases were drawn again for 35 rules. The reference reader and kannadi give the same response to all 3,773 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
+
 ## Reference reader and kannadi
 
-The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,767 of 3,767, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
+The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,773 of 3,773, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
 
 | Layout | Lines | Exact | Exact, normalized | Character accuracy | Normalized | Clean | Layout found, whole line | First 8 codes | First 16 codes | First 32 codes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -13,11 +15,11 @@ The Python reference reader (`reference/kle.py`), written from the specification
 | akruti | 125 | 125 (100.0%) | 125 (100.0%) | 100.00% | 100.00% | 125 | 100.0% | 93.5% of 124 | 99.2% of 119 | 100.0% of 105 |
 | shree-lipi | 140 | 140 (100.0%) | 140 (100.0%) | 100.00% | 100.00% | 140 | 100.0% | 95.7% of 140 | 100.0% of 140 | 100.0% of 125 |
 | nudi-b | 190 | 190 (100.0%) | 190 (100.0%) | 100.00% | 100.00% | 190 | 100.0% | 81.5% of 189 | 95.4% of 173 | 99.0% of 96 |
-| kan-eng | 118 | 118 (100.0%) | 118 (100.0%) | 100.00% | 100.00% | 118 | 100.0% | 83.1% of 118 | 95.9% of 97 | 97.4% of 39 |
+| kan-eng | 118 | 118 (100.0%) | 118 (100.0%) | 100.00% | 100.00% | 118 | 100.0% | 84.7% of 118 | 95.9% of 97 | 97.4% of 39 |
 
 A snippet column counts the lines longer than the snippet.
 
-Font names: 47 of 47. Edge cases: 64 of 64.
+Font names: 47 of 47. Edge cases: 70 of 70.
 
 ### Reading these figures
 
@@ -33,12 +35,11 @@ From a whole line, the layout is right for all 782 lines. From the first 8 codes
 |---|---|---|
 | nudi-b | akruti | 27 |
 | nudi-b | nudi | 6 |
-| kan-eng | akruti | 8 |
-| kan-eng | shree-lipi | 5 |
+| kan-eng | akruti | 9 |
 | kan-eng | nudi-b | 4 |
 | kan-eng | nudi | 3 |
 | akruti | nudi | 5 |
-| others | | 13 |
+| others | | 15 |
 
 At 16 codes, 13 snippets are wrong, 11 of them read as Akruti; at 32 codes, 2 are. Shree-Lipi is right from the first 8 codes for 134 of its 140 lines. With the newspaper lines this file used before, it was right for 128 of 130; the written lines begin with other syllables, and 4 of the 6 misses read as Akruti. The bilingual layouts are the hard ones: a few of their syllables often also read cleanly as Akruti.
 
