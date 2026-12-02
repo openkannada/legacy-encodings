@@ -68,6 +68,17 @@ class Clarifications(unittest.TestCase):
     def test_unknown_positions_count_codes(self):
         self.check("nudi", "50 C0 68", "ಕh", [2], [])
 
+    def test_sign_parts_join_across_other_entries(self):
+        self.check("akruti", "79 EA 4B 20 BD", "ತ್ತೈ", [], [])
+        self.check("akruti", "7A EA 20 BD CB", "ರ್ಥೈ", [], [])
+
+    def test_a_sign_join_needs_a_vowel_sign_value(self):
+        entry = lambda codes, value: {"codes": codes, "kind": "sign", "value": value}
+        doc = {"id": "t", "entries": [entry(["01"], "ೆ"), entry(["02"], "ೃ"), entry(["01", "02"], "್")]}
+        self.assertEqual(kle.Table(doc).joins, [])
+        doc["entries"][2] = entry(["01", "02"], "ೈ")
+        self.assertEqual(kle.Table(doc).joins, [("ೆೃ", "ೈ")])
+
 
 class Cases(unittest.TestCase):
     def test_every_case_reads_as_expected(self):

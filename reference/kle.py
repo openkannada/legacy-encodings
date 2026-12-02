@@ -89,7 +89,7 @@ class Table:
         """The parts and sign of each sign join (5.5)."""
         joins = []
         for key, e in self.entries.items():
-            if e["kind"] != "sign" or len(key) < 2:
+            if e["kind"] != "sign" or len(key) < 2 or char_class(e["value"][:1] or " ") != "vowel-sign":
                 continue
             parts = [self.entries.get((c,)) for c in key]
             if not all(p and p["kind"] == "sign" and p["value"] not in ("", VIRAMA) for p in parts):

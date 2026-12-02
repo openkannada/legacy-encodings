@@ -38,9 +38,8 @@ From a whole line, the layout is right for all 782 lines. From the first 8 codes
 | kan-eng | akruti | 9 |
 | kan-eng | nudi-b | 4 |
 | kan-eng | nudi | 3 |
-| kan-eng | shree-lipi | 2 |
 | akruti | nudi | 5 |
-| others | | 13 |
+| others | | 15 |
 
 At 16 codes, 13 snippets are wrong, 11 of them read as Akruti; at 32 codes, 2 are. Shree-Lipi is right from the first 8 codes for 134 of its 140 lines. With the newspaper lines this file used before, it was right for 128 of 130; the written lines begin with other syllables, and 4 of the 6 misses read as Akruti. The bilingual layouts are the hard ones: a few of their syllables often also read cleanly as Akruti.
 
