@@ -95,11 +95,20 @@ class Lines(unittest.TestCase):
 class Sample(unittest.TestCase):
     def test_sample_ids_and_strata(self):
         lines = sample.load(BENCH / "lines")
-        status = {r["id"]: (r["layout"], r["status"]) for r in lines}
-        drawn = list(csv.DictReader(open(BENCH / "review" / "sample.tsv", encoding="utf-8"), delimiter="\t"))
+        layout = {r["id"]: r["layout"] for r in lines}
+        with open(BENCH / "review" / "sample.tsv", encoding="utf-8") as f:
+            drawn = list(csv.DictReader(f, delimiter="\t"))
         self.assertGreaterEqual(len(drawn), 350)
+        strata = {}
         for r in drawn:
-            self.assertEqual(status[r["id"]], (r["layout"], r["status"]))
+            self.assertEqual(layout[r["id"]], r["layout"])
+            self.assertIn(r["status"], sample.STATUSES)
+            strata.setdefault((r["layout"], r["status"]), set()).add((r["stratum_lines"], r["stratum_sampled"]))
+        # The status column is the stratum a line was drawn from, which a later run may change.
+        for key, sizes in strata.items():
+            with self.subTest(key):
+                self.assertEqual(len(sizes), 1)
+                self.assertEqual(int(next(iter(sizes))[1]), sum(1 for r in drawn if (r["layout"], r["status"]) == key))
 
     def test_draw_is_repeatable(self):
         lines = sample.load(BENCH / "lines")

@@ -8,8 +8,8 @@ A test set of 5,098 lines of Kannada typed in legacy fonts, taken from 275 publi
 | Akruti (`akruti`) | 953 | 25 | 853 | 66 | 34 |
 | Shree-Lipi (`shree-lipi`) | 421 | 8 | 337 | 19 | 65 |
 | Nudi B-Akshara (`nudi-b`) | 1,000 | 36 | 682 | 123 | 195 |
-| Kan-Eng (`kan-eng`) | 514 | 17 | 447 | 24 | 43 |
-| **All** | **5,098** | **275** | **4,030** | **445** | **623** |
+| Kan-Eng (`kan-eng`) | 514 | 17 | 451 | 25 | 38 |
+| **All** | **5,098** | **275** | **4,034** | **446** | **618** |
 
 ## Files
 
@@ -18,7 +18,7 @@ A test set of 5,098 lines of Kannada typed in legacy fonts, taken from 275 publi
 | `lines/<layout>.tsv` | 1 line per row: id, status, codes, expected, source, options, document, page, box, fonts, found_by |
 | `documents.tsv` | Each source document: group, year, layouts, lines, URL, archive copy, how it was fetched, SHA-256 of the copy read, license |
 | `plan.tsv` | The 641 PDFs drawn for the collection, before any was read |
-| `review/sample.tsv` | The stratified sample for Kannada readers |
+| `review/sample.tsv` | The stratified sample for Kannada readers, with each line's status when it was drawn |
 | `review/index.html` | The reader review page for that sample, with the line images inside; it works offline |
 | `tools/` | The scripts that made all of the above, and `score.py` for intervals |
 

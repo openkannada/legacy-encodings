@@ -47,8 +47,8 @@ Karnataka's offices have typed in legacy fonts for 25 years, and many still do: 
 | Akruti (`akruti`) | 953 | 25 | 853 | 66 | 34 |
 | Shree-Lipi (`shree-lipi`) | 421 | 8 | 337 | 19 | 65 |
 | Nudi B-Akshara (`nudi-b`) | 1,000 | 36 | 682 | 123 | 195 |
-| Kan-Eng (`kan-eng`) | 514 | 17 | 447 | 24 | 43 |
-| **All** | **5,098** | **275** | **4,030** | **445** | **623** |
+| Kan-Eng (`kan-eng`) | 514 | 17 | 451 | 25 | 38 |
+| **All** | **5,098** | **275** | **4,034** | **446** | **618** |
 
 Fields of each line: `id`, `status`, `codes` (hexadecimal Windows-1252 glyph codes in drawing order), `expected` (Unicode, NFC, canonical form of the Open Kannada normalization profile), `source` (URL and page), `options`, `document`, `page`, `box` (PDF points), `fonts`, `found_by`. `documents.tsv` describes each document: group, year, URL, archive copy, SHA-256 and license.
 
