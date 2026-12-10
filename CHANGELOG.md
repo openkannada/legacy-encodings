@@ -26,6 +26,7 @@ All notable changes to the specification, the tables and the tests are listed he
 
 ### Fixed
 
+- The Sanchaya adapter now passes byte values to every table but Nudi's. It decoded all input as Windows-1252, so codes 80 to 9F missed Sanchaya's byte-keyed Shree-Lipi, Akruti and Kan-Eng tables and passed through unconverted; on the conformance lines its Shree-Lipi exact figure goes from 45.0% to 69.3%, and Kan-Eng from 6.8% to 7.6%. The benchmark's Shree-Lipi and Kan-Eng candidates were made with the old adapter.
 - `--layouts` with an unknown id is an error, and a run limited by it is not assessed for conformance.
 
 ## 0.1.0 (draft) - 2026-11-17
