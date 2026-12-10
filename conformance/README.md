@@ -6,7 +6,7 @@ These tests show how closely a converter follows the specification, as accuracy 
 
 | Set | File | What it checks |
 |---|---|---|
-| Lines | `cases/<layout>.tsv` | 782 lines, 642 from public documents and 140 written for the tests: the converter's text against the expected text |
+| Lines | `cases/<layout>.tsv` | 787 lines, 647 from public documents and 140 written for the tests: the converter's text against the expected text |
 | Edge cases | `edge-cases.tsv` | 70 short inputs that reach the 35 rules listed in `tools/edge_cases.py`, from sections 3.3, 5 and 7.2, including the error reports |
 | Font names | `../tables/fonts.json` | 47 font names: layout, legacy flag and Kannada digit flag (section 7.1) |
 | Detection | the lines | the layout found from each whole line, and from its first 8, 16 and 32 codes (section 7.2) |
@@ -19,7 +19,7 @@ These tests show how closely a converter follows the specification, as accuracy 
 | akruti | 125 read | | 5 | Karnataka Acts and the 2002 budget highlights (PDF) |
 | shree-lipi | 140 written | | | Written for kannadi and encoded with its Shree-Lipi table, with 22 words retyped in the typing habits of the Udayavani newspaper pages of 2003 and 2004 |
 | nudi-b | 190 read | | 15 | 13th Karnataka Legislative Assembly member pages and budget papers (PDF) |
-| kan-eng | 118 read | | 36 | Karnataka budget papers, 2002 to 2011 (PDF) |
+| kan-eng | 123 read | | 36 | Karnataka budget papers, 2002 to 2011 (PDF) |
 
 Every line records the archived URL of its source. Each file has 5 tab-separated columns: id, status, codes (hexadecimal Windows-1252 codes in drawing order), the expected Unicode, and the source.
 

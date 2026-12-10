@@ -10,8 +10,8 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "kannadi"
-version = "0.1.0"
-source = "git+https://github.com/openkannada/kannadi?rev=24ccf0afd8b0284729f7eaf24d975a92435e86c9#24ccf0afd8b0284729f7eaf24d975a92435e86c9"
+version = "0.2.0"
+source = "git+https://github.com/openkannada/kannadi?rev=029a4f12bfec32f81b416032c3b2f5bc99092cda#029a4f12bfec32f81b416032c3b2f5bc99092cda"
 dependencies = [
  "unicode-normalization",
 ]

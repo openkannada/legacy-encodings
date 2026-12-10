@@ -19,7 +19,7 @@
  "draws_latin": false,
  "source": {
   "repository": "https://github.com/openkannada/kannadi",
-  "commit": "24ccf0afd8b0284729f7eaf24d975a92435e86c9",
+  "commit": "029a4f12bfec32f81b416032c3b2f5bc99092cda",
   "path": "crates/kannadi/data/nudi.tsv"
  },
  "notes": [
