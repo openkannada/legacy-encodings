@@ -49,7 +49,8 @@ function respond(req) {
   if (!font) return { id: req.id, error: `no font type for ${layout}` };
   const bytes = Uint8Array.from(req.codes.split(/\s+/).filter(Boolean), (h) => parseInt(h, 16));
   const digits = req.options && req.options.kannada_digits ? "kn" : "en";
-  const text = context.__convert(cp1252.decode(bytes), digits, "a2u", bilingual.has(layout), font);
+  // Its Nudi table is keyed by Windows-1252 characters; its other tables by byte value.
+  const text = context.__convert(font === "nudi" ? cp1252.decode(bytes) : String.fromCharCode(...bytes), digits, "a2u", bilingual.has(layout), font);
   return { id: req.id, text, unknown: [], malformed: [] };
 }
 
