@@ -4,7 +4,7 @@ Measured on 17 November 2026 with the cases copied from kannadi e350d5d and the 
 
 Rerun on 2 December 2026 with the tables and adapter at kannadi 24ccf0a: sign joins and 2 new malformed cases (section 5.5), a Kan-Eng ಯೆ on either circle and 4 Akruti rows for subscripts typed after a space. The edge cases were drawn again for 35 rules. The reference reader and kannadi give the same response to all 3,773 requests and to 82,500 random sequences, and both conform.
 
-Rerun on 11 December 2026 with the tables, cases and adapter at kannadi 029a4f1: Kan-Eng code 9A reads as ಗಿ in place of ಗ, and 5 Kan-Eng lines with 9A join the cases. The reference reader and kannadi give the same response to all 3,794 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
+Rerun on 11 December 2026 with the tables, cases and adapter at kannadi ab6fc8d: Kan-Eng code 9A reads as ಗಿ in place of ಗ, and 5 Kan-Eng lines with 9A join the cases. The reference reader and kannadi give the same response to all 3,794 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
 
 ## Reference reader and kannadi
 
