@@ -29,8 +29,8 @@ The benchmark set, by layout. The expected text of each line is the converter ou
 | Akruti | 953 | 25 | 853 | 66 | 34 |
 | Shree-Lipi | 421 | 8 | 337 | 19 | 65 |
 | Nudi B-Akshara | 1,000 | 36 | 682 | 123 | 195 |
-| Kan-Eng | 514 | 17 | 451 | 25 | 38 |
-| **All** | **5,098** | **275** | **4,034** | **446** | **618** |
+| Kan-Eng | 514 | 17 | 463 | 28 | 23 |
+| **All** | **5,098** | **275** | **4,046** | **449** | **603** |
 
 On the conformance suite, the reference reader and kannadi give the same response to all 3,794 requests and to 82,500 random code sequences, and both conform to section 8 of the specification: 787 test lines (647 from public documents, 140 written for the tests), 70 edge cases and 47 font names ([conformance/RESULTS.md](conformance/RESULTS.md)).
 
