@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 VIRAMA = "್"
 ANUSVARA = "ಂ"
 RA = "ರ"
+ZWNJ = "\u200c"
+ZWJ = "\u200d"
 ASPIRATES = {"ಪ": "ಫ", "ಬ": "ಭ", "ಡ": "ಢ", "ದ": "ಧ"}
 ORDER = ["nudi", "akruti", "shree-lipi", "nudi-b", "kan-eng"]
 
@@ -84,6 +86,9 @@ class Table:
             self.entries[tuple(int(c, 16) for c in e["codes"])] = e
         self.longest = max(len(k) for k in self.entries)
         self.joins = self.sign_joins()
+        self.subscripts = {
+            e["value"] for e in self.entries.values() if e["kind"] == "ottu" and len(e["value"]) == 1 and "prefer" not in e
+        }
 
     def sign_joins(self):
         """The parts and sign of each sign join (5.5)."""
@@ -171,6 +176,8 @@ class Syllable:
         if end >= 3 and letter[end - 2] == VIRAMA and letter[end - 1] == RA:
             end -= 2
         s = (RA + VIRAMA if self.arka else "") + letter[:end]
+        if letter[:end] == RA and self.ottus and not self.arka:
+            s += ZWJ
         s += "".join(VIRAMA + o for o in self.ottus)
         signs = self.signs
         for joined, sign in joins:
@@ -203,14 +210,24 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
     out = []
     unknown, malformed = [], []
     syllable = None
+    after_virama = False
 
     def length():
         return sum(len(s) for s in out)
 
     def close():
-        nonlocal syllable
+        nonlocal syllable, after_virama
+        follows_virama, after_virama = after_virama, False
         if syllable is None:
             return
+        head = syllable.letter[:1]
+        if follows_virama and char_class(head or " ") == "consonant":
+            before = "".join(out)
+            lone_ra = before.endswith(RA + VIRAMA) and not before[:-2].endswith((VIRAMA, ZWJ))
+            if syllable.arka:
+                head = RA
+            if lone_ra or head in table.subscripts:
+                out.append(ZWNJ)
         s, valid = syllable.text(table.joins)
         start = length()
         out.append(s + syllable.rejected)
@@ -252,7 +269,9 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
         glyphs = "".join(code_char(c) for c in codes[i : i + n])
         kind, value = e["kind"], e["value"]
         if kind in ("letter", "base"):
+            closing = syllable is not None
             close()
+            after_virama = closing and last_char() == VIRAMA
             syllable = Syllable(value, kind == "base")
         elif kind == "ignore":
             pass

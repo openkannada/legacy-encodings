@@ -12,7 +12,7 @@
  "draws_latin": true,
  "source": {
   "repository": "https://github.com/openkannada/kannadi",
-  "commit": "ab6fc8dde316485801f9a73ef0908a6eb0585172",
+  "commit": "a9110a9f2bdde264e10cd8efdcc06c3b3f4051d8",
   "path": "crates/kannadi/data/nudi-b.tsv"
  },
  "notes": [
@@ -40,8 +40,11 @@
   "embedded glyphs. docs/nudi-b.md has the method and results.",
   "",
   "8F (ಓ) and 9D (ಛ) were read from the words they appear in (ಓದುವ, ಓವರ್; ಕಛೇರಿ,",
-  "ಛಾಯಾಚಿತ್ರ), as no embedded subset holds them. Codes no document used are left out,",
-  "and are reported as unknown.",
+  "ಛಾಯಾಚಿತ್ರ), as no embedded subset holds them.",
+  "88 (ಊ) was read from 2016 Assembly debates and a 2021 district notice, whose",
+  "embedded glyph draws ಊ in ಊರಿನ and ಊಟೋಪಚಾರದ; it sits between ಉ (87) and ಎ (8A)",
+  "as the other vowels do.",
+  "Codes no document used are left out, and are reported as unknown.",
   "Vowels"
  ],
  "entries": [
@@ -79,6 +82,13 @@
    ],
    "kind": "letter",
    "value": "ಉ"
+  },
+  {
+   "codes": [
+    "88"
+   ],
+   "kind": "letter",
+   "value": "ಊ"
   },
   {
    "codes": [

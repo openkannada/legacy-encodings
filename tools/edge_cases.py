@@ -4,7 +4,8 @@
   edge_cases.py -- COMMAND ...
 
 Each rule of the reference reader is broken in turn, and random inputs are read
-with the broken reader until 2 are found whose result changes. COMMAND, a
+with the broken reader until 2 are found whose result changes; a rule that random
+inputs do not reach takes them from a short list of picked inputs. COMMAND, a
 converter behind the conformance protocol, gives the expected result for each.
 """
 
@@ -58,6 +59,12 @@ RULES = [
     ("5.5", "modifiers come after the virama", '        s += letter[end:] + signs + (VIRAMA if self.virama else "") + self.mods', '        s += letter[end:] + signs + self.mods + (VIRAMA if self.virama else "")'),
     ("5.6", "the zero lookahead skips the white-space refusal", "            nxt = table.longest_entry(codes, i + 1)", "            nxt = None if i + 1 < len(codes) and is_white_space(code_char(codes[i + 1])) else table.longest_entry(codes, i + 1)"),
     ("5.6", "a vowel sign counts as a letter character", '    return char_class(c) in ("vowel", "consonant", "vowel-sign")', '    return char_class(c) in ("vowel", "consonant")'),
+    ("5.5", "a visible virama before a consonant drawn as a subscript keeps a ZWNJ", "            if lone_ra or head in table.subscripts:", "            if False:"),
+    ("5.5", "a visible virama after ra alone keeps a ZWNJ before any consonant", "            if lone_ra or head in table.subscripts:", "            if head in table.subscripts:"),
+    ("5.5", "ra alone has no virama before it", "and not before[:-2].endswith((VIRAMA, ZWJ))", ""),
+    ("5.5", "an arkavattu puts ra first for the ZWNJ", "            if syllable.arka:\n                head = RA", "            if False:\n                head = RA"),
+    ("5.5", "only a consonant letter takes the ZWNJ", '        if follows_virama and char_class(head or " ") == "consonant":', "        if follows_virama:"),
+    ("5.5", "ra drawn in full with a subscript keeps a ZWJ", "        if letter[:end] == RA and self.ottus and not self.arka:", "        if False:"),
     ("7.2", "malformed syllables count against a layout", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown), latin, r.text.count(VIRAMA))"),
     ("7.2", "fewer Latin letters wins a tie", "        latin = sum(c.isascii() and c.isalpha() for c in r.text)", "        latin = 0"),
     ("7.2", "fewer viramas wins a tie", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown) + len(r.malformed), latin, 0)"),
@@ -73,6 +80,19 @@ def mutant(old, new):
     module.__dict__["__file__"] = str(ROOT / "reference" / "kle.py")
     exec(compile(SOURCE.replace(old, new), "kle_mutant", "exec"), module.__dict__)
     return module
+
+
+# Inputs for rules random inputs rarely reach: ರ alone and a subscript ರ with a
+# visible virama before ಜ and ಶ, which Kan-Eng has no subscript for, ರ alone before
+# ಶ in Nudi B-Akshara, and a visible virama before ಜ and ಶ with an arkavattu.
+PICKED = [
+    ("kan-eng", [0xC4, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("kan-eng", [0xDA, 0xEB, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("kan-eng", [0xDA, 0xEB, 0xDD, 0xCB], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("kan-eng", [0xDA, 0xDD, 0xA2, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("kan-eng", [0xDA, 0xDD, 0xCB, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("nudi-b", [0xA4, 0xD0, 0xFD, 0xC6, 0xD0], {"zero_as_anusvara": True, "kannada_digits": False}),
+]
 
 
 def random_inputs(tables):
@@ -133,7 +153,7 @@ def main(argv):
         broken_tables = broken.load_tables()
         detect = section == "7.2"
         found = 0
-        for layout, codes, options in inputs:
+        for layout, codes, options in inputs + PICKED:
             if detect and len(codes) > 6:
                 continue
             if outcome(kle, tables, layout, codes, options, detect) != outcome(broken, broken_tables, layout, codes, options, detect):
