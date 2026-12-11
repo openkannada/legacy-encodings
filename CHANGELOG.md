@@ -26,6 +26,7 @@ All notable changes to the specification, the tables and the tests are listed he
 
 ### Fixed
 
+- Kan-Eng table copied from kannadi ab6fc8d: code 9A reads as ಗಿ, a second code of the glyph at 7B, where it read as ಗ. Words such as ಖಾಸಗಿ and ಮಾನಸಿಕವಾಗಿ lost their ಿ with no report. The Kan-EngPraja glyph at 9A is the same as the one at 7B, and the 17 benchmark lines that use 9A read as ordinary words only with ಗಿ. The conformance cases, copied from the same commit, gain 5 Kan-Eng lines with 9A (787 lines). The benchmark's expected texts for those 17 lines are not chosen again yet.
 - The Sanchaya adapter now passes byte values to every table but Nudi's. It decoded all input as Windows-1252, so codes 80 to 9F missed Sanchaya's byte-keyed Shree-Lipi, Akruti and Kan-Eng tables and passed through unconverted; on the conformance lines its Shree-Lipi exact figure goes from 45.0% to 69.3%, and Kan-Eng from 6.8% to 7.6%. The benchmark's Shree-Lipi and Kan-Eng candidates were made with the old adapter.
 - The benchmark's Shree-Lipi and Kan-Eng expected texts were chosen again with the fixed Sanchaya adapter. 5 Kan-Eng lines change: 4 unresolved lines become confirmed and 1 becomes likely, and 2 of them get a new expected text (Kan-Eng goes from 447 confirmed, 24 likely and 43 unresolved to 451, 25 and 38). No Shree-Lipi line changes.
 - `--layouts` with an unknown id is an error, and a run limited by it is not assessed for conformance.
