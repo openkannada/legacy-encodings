@@ -59,6 +59,11 @@ class Clarifications(unittest.TestCase):
         self.check("nudi", "67 C0 F3 CC", "ರ\u0cbc\u200d\u0ccdಕ", [], [[0, 5]])
         self.check("nudi", "20 F3", " \u0cbc", [], [[1, 2]])
 
+    def test_aa_with_the_subscript_ya_is_well_formed(self):
+        self.check("nudi", "44 E5 B9 71 EF", "ಆ\u0ccdಯಸಿಡ್", [], [])
+        self.check("nudi", "43 E5", "ಅ\u0ccdಯ", [], [[0, 3]])
+        self.check("nudi", "44 E5 E5", "ಆ\u0ccdಯ\u0ccdಯ", [], [[0, 5]])
+
     def test_a_stroke_with_nothing_to_turn_is_reported_and_left_out(self):
         self.check("nudi", "A4 C0 73", "ನಿ", [2], [])
         self.check("nudi", "20 73 50 C0", " ಕ", [1], [])

@@ -13,7 +13,7 @@
  "draws_latin": false,
  "source": {
   "repository": "https://github.com/openkannada/kannadi",
-  "commit": "eb58d28e6c7baf406f88a1c5eb94197dbf91c76d",
+  "commit": "1a3f0b572d6ef9916f3659d0905a3ab75089f6f3",
   "path": "crates/kannadi/data/akruti.tsv"
  },
  "notes": [

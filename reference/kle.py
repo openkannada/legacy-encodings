@@ -196,10 +196,11 @@ class Syllable:
         s = unicodedata.normalize("NFC", s)
         vowel_signs = sum(char_class(c) == "vowel-sign" for c in s)
         on_vowel = bool(letter) and char_class(letter[0]) == "vowel"
+        aa_ya = letter == "\u0c86" and self.ottus == ["\u0caf"]
         valid = not (self.needs_sign and not self.signed)
         valid = valid and vowel_signs <= 1
         valid = valid and not (self.virama and vowel_signs)
-        valid = valid and not (on_vowel and (self.arka or self.signed or self.ottus))
+        valid = valid and not (on_vowel and (self.arka or self.signed or (self.ottus and not aa_ya)))
         valid = valid and not (self.nukta and (full_ra or char_class(letter[:1] or " ") != "consonant"))
         valid = valid and not any(a == b and char_class(a) == "modifier" for a, b in zip(self.mods, self.mods[1:]))
         return s, valid
