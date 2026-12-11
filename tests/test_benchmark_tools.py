@@ -134,11 +134,10 @@ class LineBuilding(unittest.TestCase):
     def glyph(self, code, x, y=100.0, font="ABCDEF+Nudi01e", adv=5.0):
         return {"code": code, "x": x, "y": y, "size": 10.0, "adv": adv, "font": font, "bbox": (x, y - 3, x + adv, y + 7)}
 
-    def test_latin_capitals_are_not_read_as_kannada(self):
-        self.assertTrue(self.x.latin_capitals(b"NAGARAJ KANDAGALLA"))
-        self.assertTrue(self.x.latin_capitals(b"NSS/NCC/NYKS."))
-        self.assertFalse(self.x.latin_capitals(bytes.fromhex("43 41 76 C0 67 EF AB")))
-        self.assertFalse(self.x.latin_capitals(b"Nagaraj"))
+    def test_latin_text_is_not_read_as_kannada(self):
+        self.assertTrue(self.x.ascii_only(b"NAGARAJ KANDAGALLA"))
+        self.assertTrue(self.x.ascii_only(b"(iii) two women;"))
+        self.assertFalse(self.x.ascii_only(bytes.fromhex("43 41 76 C0 67 EF AB")))
 
     def test_runs_split_at_a_new_baseline_and_a_wide_gap(self):
         gs = [self.glyph(0x50, 10), self.glyph(0xC0, 15), self.glyph(0x50, 10, y=80), self.glyph(0x50, 100, y=80)]

@@ -33,7 +33,7 @@ configs:
 
 # Kannada legacy-font lines from Karnataka government documents
 
-5,038 lines of Kannada typed in legacy fonts (Nudi and Baraha, Nudi B-Akshara, Akruti, Shree-Lipi and Kan-Eng), each as the glyph codes stored in a public Karnataka government PDF and the Unicode text the line shows, chosen among converter outputs by OCR of the line. It measures how accurately a converter turns legacy-font text into Unicode, on real documents from 2001 to 2026.
+5,032 lines of Kannada typed in legacy fonts (Nudi and Baraha, Nudi B-Akshara, Akruti, Shree-Lipi and Kan-Eng), each as the glyph codes stored in a public Karnataka government PDF and the Unicode text the line shows, chosen among converter outputs by OCR of the line. It measures how accurately a converter turns legacy-font text into Unicode, on real documents from 2001 to 2026.
 
 ## Why it exists
 
@@ -44,11 +44,11 @@ Karnataka's offices have typed in legacy fonts for 25 years, and many still do: 
 | Layout | Lines | Documents | Confirmed | Likely | Unresolved |
 |---|---|---|---|---|---|
 | Nudi and Baraha (`nudi`) | 2,194 | 222 | 1,711 | 213 | 270 |
-| Akruti (`akruti`) | 953 | 25 | 853 | 66 | 34 |
-| Shree-Lipi (`shree-lipi`) | 377 | 6 | 337 | 19 | 21 |
+| Akruti (`akruti`) | 951 | 24 | 853 | 66 | 32 |
+| Shree-Lipi (`shree-lipi`) | 373 | 3 | 337 | 19 | 17 |
 | Nudi B-Akshara (`nudi-b`) | 1,000 | 36 | 682 | 123 | 195 |
 | Kan-Eng (`kan-eng`) | 514 | 17 | 463 | 28 | 23 |
-| **All** | **5,038** | **274** | **4,046** | **449** | **543** |
+| **All** | **5,032** | **274** | **4,046** | **449** | **537** |
 
 Fields of each line: `id`, `status`, `codes` (hexadecimal Windows-1252 glyph codes in drawing order), `expected` (Unicode, NFC, canonical form of the Open Kannada normalization profile), `source` (URL and page), `options`, `document`, `page`, `box` (PDF points), `fonts`, `found_by`. `documents.tsv` describes each document: group, year, URL, archive copy, SHA-256 and license.
 
