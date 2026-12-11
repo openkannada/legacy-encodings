@@ -58,6 +58,13 @@ class Lines(unittest.TestCase):
                     self.assertIn(line["found_by"], ("font name", "content"))
         self.assertGreaterEqual(len(seen), 5000)
 
+    def test_no_line_is_latin_capitals(self):
+        # extract.latin_capitals: a stripped font whose codes are only ASCII capitals holds Latin, such as names in a list.
+        for layout in run.LAYOUTS:
+            for r in rows(BENCH / "lines" / f"{layout}.tsv")[1:]:
+                with self.subTest(r[0]):
+                    self.assertFalse(all(0x20 <= int(c, 16) <= 0x5A for c in r[2].split()))
+
     def test_runner_reads_the_lines(self):
         cases = run.load_cases(BENCH / "lines")
         self.assertEqual(len(cases), sum(len(rows(BENCH / "lines" / f"{layout}.tsv")) - 1 for layout in run.LAYOUTS))

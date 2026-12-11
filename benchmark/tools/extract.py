@@ -129,6 +129,11 @@ def content_detection_allowed(font):
     return bool(HIDDEN.match(font) or KANNADA_FAMILY.match(font))
 
 
+def latin_capitals(codes):
+    """Codes that are only ASCII capitals, digits, punctuation and spaces: no layout types Kannada with these alone."""
+    return all(0x20 <= c <= 0x5A for c in codes)
+
+
 def segments(glyphs):
     """Splits glyphs, in drawing order, into runs on one baseline that move rightward."""
     runs, cur = [], []
@@ -247,7 +252,7 @@ def main():
             if len(layouts) == 1 and None not in layouts:
                 layout, how = layouts.pop(), "font name"
             else:
-                if not all(content_detection_allowed(f) for f in fonts):
+                if not all(content_detection_allowed(f) for f in fonts) or latin_capitals(codes):
                     continue
                 layout, how = kle.detect(codes, TABLES), "content"
             r = kle.read(codes, TABLES[layout], kannada_digits=any(d for _, d in named))
