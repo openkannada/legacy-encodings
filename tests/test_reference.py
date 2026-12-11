@@ -153,7 +153,7 @@ class Runner(unittest.TestCase):
         )
         r = self.run_with(script)
         self.assertEqual(r.returncode, 1, r.stderr)
-        self.assertIn("Edge cases: 70 of 70", r.stdout)
+        self.assertIn("Edge cases: 82 of 82", r.stdout)
         self.assertIn("Conforming (section 8): no.", r.stdout)
 
     def test_a_silent_converter_times_out(self):

@@ -58,6 +58,12 @@ RULES = [
     ("5.5", "modifiers come after the virama", '        s += letter[end:] + signs + (VIRAMA if self.virama else "") + self.mods', '        s += letter[end:] + signs + self.mods + (VIRAMA if self.virama else "")'),
     ("5.6", "the zero lookahead skips the white-space refusal", "            nxt = table.longest_entry(codes, i + 1)", "            nxt = None if i + 1 < len(codes) and is_white_space(code_char(codes[i + 1])) else table.longest_entry(codes, i + 1)"),
     ("5.6", "a vowel sign counts as a letter character", '    return char_class(c) in ("vowel", "consonant", "vowel-sign")', '    return char_class(c) in ("vowel", "consonant")'),
+    ("5.5", "a visible virama before a consonant drawn as a subscript keeps a ZWNJ", "            if follows_virama and (lone_ra or head in table.subscripts):", "            if False:"),
+    ("5.5", "a visible virama after ra alone keeps a ZWNJ before any consonant", "            if follows_virama and (lone_ra or head in table.subscripts):", "            if follows_virama and head in table.subscripts:"),
+    ("5.5", "ra alone is ra with no virama or ZWJ before it", "and not before[:-2].endswith((VIRAMA, ZWJ))", ""),
+    ("5.5", "an arkavattu puts ra first for the ZWNJ", "            if syllable.arka:\n                head = RA", "            if False:\n                head = RA"),
+    ("5.5", "only a consonant letter takes the ZWNJ", '        if char_class(head or " ") == "consonant":', "        if True:"),
+    ("5.5", "ra drawn in full with a subscript keeps a ZWJ", "        if letter[:end] == RA and self.ottus and not self.arka:", "        if False:"),
     ("7.2", "malformed syllables count against a layout", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown), latin, r.text.count(VIRAMA))"),
     ("7.2", "fewer Latin letters wins a tie", "        latin = sum(c.isascii() and c.isalpha() for c in r.text)", "        latin = 0"),
     ("7.2", "fewer viramas wins a tie", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown) + len(r.malformed), latin, 0)"),
@@ -75,7 +81,23 @@ def mutant(old, new):
     return module
 
 
+# Inputs tried before the random ones, for rules random inputs rarely reach: ರ alone
+# and a subscript ರ with a visible virama before ಜ and ಶ, which Kan-Eng and Nudi
+# B-Akshara have no subscript for, and a visible virama before ಜ with an arkavattu.
+PICKED = [
+    ("kan-eng", [0xC4, 0xDD, 0xA2]),
+    ("kan-eng", [0xDA, 0xEB, 0xDD, 0xA2]),
+    ("kan-eng", [0xDA, 0xEB, 0xDD, 0xCB]),
+    ("kan-eng", [0xDA, 0xDD, 0xA2, 0xC0]),
+    ("kan-eng", [0xDA, 0xDD, 0xCB, 0xC0]),
+    ("nudi-b", [0xA4, 0xD0, 0xFD, 0xC6, 0xD0]),
+    ("nudi-b", [0x91, 0xD0, 0xA4, 0xD0, 0xFD, 0xC6, 0xD0]),
+]
+
+
 def random_inputs(tables):
+    for layout, codes in PICKED:
+        yield layout, codes, {"zero_as_anusvara": True, "kannada_digits": False}
     rng = random.Random(SEED)
     keys = {lid: [list(k) for k in t.entries] for lid, t in tables.items()}
     for _ in range(TRIES):

@@ -4,11 +4,13 @@ Measured on 17 November 2026 with the cases copied from kannadi e350d5d and the 
 
 Rerun on 2 December 2026 with the tables and adapter at kannadi 24ccf0a: sign joins and 2 new malformed cases (section 5.5), a Kan-Eng ಯೆ on either circle and 4 Akruti rows for subscripts typed after a space. The edge cases were drawn again for 35 rules. The reference reader and kannadi give the same response to all 3,773 requests and to 82,500 random sequences, and both conform.
 
-Rerun on 11 December 2026 with the tables, cases and adapter at kannadi ab6fc8d: Kan-Eng code 9A reads as ಗಿ in place of ಗ, and 5 Kan-Eng lines with 9A join the cases. The reference reader and kannadi give the same response to all 3,794 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
+Rerun on 11 December 2026 with the tables, cases and adapter at kannadi ab6fc8d: Kan-Eng code 9A reads as ಗಿ in place of ಗ, and 5 Kan-Eng lines with 9A join the cases. The reference reader and kannadi give the same response to all 3,794 requests and to 82,500 random sequences, and both conform.
+
+Rerun on 11 December 2026 with the tables, cases and adapter at kannadi 1d459e9: a visible virama before a full consonant reads with a ZWNJ, and ರ drawn in full with a subscript reads as ರ + ZWJ + virama (section 5.5). 20 test lines gain a joiner. The edge cases were drawn again for 41 rules, 6 of them for the joiners. The reference reader and kannadi give the same response to all 3,806 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
 
 ## Reference reader and kannadi
 
-The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,794 of 3,794, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
+The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,806 of 3,806, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
 
 | Layout | Lines | Exact | Exact, normalized | Character accuracy | Normalized | Clean | Layout found, whole line | First 8 codes | First 16 codes | First 32 codes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -21,7 +23,7 @@ The Python reference reader (`reference/kle.py`), written from the specification
 
 A snippet column counts the lines longer than the snippet.
 
-Font names: 47 of 47. Edge cases: 70 of 70.
+Font names: 47 of 47. Edge cases: 82 of 82.
 
 ### Reading these figures
 
