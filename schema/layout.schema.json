@@ -188,7 +188,8 @@
                   "base",
                   "mod",
                   "ignore",
-                  "literal"
+                  "literal",
+                  "nukta"
                 ]
               }
             }

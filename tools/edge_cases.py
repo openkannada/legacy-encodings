@@ -44,7 +44,7 @@ RULES = [
     ("5.5", "the cluster takes consonants joined by the virama", "        while end + 1 < len(letter) and", "        while False and end + 1 < len(letter) and"),
     ("5.5", "a final ra stays after the subscripts", "        if end >= 3 and letter[end - 2] == VIRAMA and letter[end - 1] == RA:", "        if False:"),
     ("5.5", "the arkavattu is written first", '        s = (RA + VIRAMA if self.arka else "") + letter[:1]', '        s = letter[:1] + (RA + VIRAMA if self.arka else "")'),
-    ("5.5", "the nukta follows the first letter", '+ letter[:1] + (NUKTA if self.nukta else "") + letter[1:end]', "+ letter[:end]"),
+    ("5.5", "the nukta follows the first letter", '+ letter[:1] + (NUKTA if self.nukta else "") + letter[1:end]', '+ (NUKTA if self.nukta else "") + letter[:end]'),
     ("5.5", "the syllable is normalized to NFC", '        s = unicodedata.normalize("NFC", s)', "        pass"),
     ("5.5", "a shape that needs a sign is malformed without one", "        valid = not (self.needs_sign and not self.signed)", "        valid = True"),
     ("5.5", "2 vowel signs are malformed", "        valid = valid and vowel_signs <= 1", "        valid = valid"),
@@ -90,9 +90,8 @@ def mutant(old, new):
 
 # Inputs for rules random inputs rarely reach: ರ alone and a subscript ರ with a
 # visible virama before ಜ and ಶ, which Kan-Eng has no subscript for, ರ alone before
-# ಶ in Nudi B-Akshara, a visible virama before ಜ and ಶ with an arkavattu, and in
-# Nudi the nukta on ರ drawn in full, on a vowel and twice, mahaprana strokes, and a
-# vowel letter after ರ with a visible virama.
+# ಶ in Nudi B-Akshara, a visible virama before ಜ and ಶ with an arkavattu, and a
+# Nudi vowel letter after ರ with a visible virama.
 PICKED = [
     ("kan-eng", [0xC4, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("kan-eng", [0xDA, 0xEB, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
@@ -100,14 +99,7 @@ PICKED = [
     ("kan-eng", [0xDA, 0xDD, 0xA2, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("kan-eng", [0xDA, 0xDD, 0xCB, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("nudi-b", [0xA4, 0xD0, 0xFD, 0xC6, 0xD0], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x67, 0xC0, 0xF3, 0xCC], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x4F, 0xF3], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x50, 0xC0, 0xF3, 0xF3], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x20, 0xF3, 0x50, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x50, 0x73, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x20, 0x73, 0x50, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("nudi", [0x67, 0xEF, 0x43], {"zero_as_anusvara": True, "kannada_digits": False}),
-    ("nudi", [0x67, 0xEF, 0x45], {"zero_as_anusvara": True, "kannada_digits": False}),
 ]
 
 

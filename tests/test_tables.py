@@ -162,6 +162,8 @@ class Generated(unittest.TestCase):
         self.assertFalse(valid({"codes": ["50"], "kind": "base", "value": ""}))
         self.assertFalse(valid({"codes": ["C9"], "kind": "sign", "value": "ೆ", "prefer": {"type": "on"}}))
         self.assertFalse(valid({"codes": ["C9"], "kind": "sign", "value": "ೆ", "prefer": {"type": "read", "chars": ["ಕ"]}}))
+        self.assertTrue(valid({"codes": ["F3"], "kind": "nukta", "value": ""}))
+        self.assertFalse(valid({"codes": ["F3"], "kind": "nukta", "value": "", "prefer": {"type": "on", "chars": ["ಜ"]}}))
 
 
 if __name__ == "__main__":
