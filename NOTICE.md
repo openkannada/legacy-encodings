@@ -29,7 +29,7 @@ No code or table was copied from other converters. In particular, nothing from a
 | Material | Where | License | Credit |
 |---|---|---|---|
 | Short excerpts of Karnataka government web pages (2002), Karnataka Acts (2001 to 2003), budget papers (2002 to 2014) and Legislative Assembly member pages | `conformance/cases/{nudi,akruti,nudi-b,kan-eng}.tsv` | No license stated; not covered by this repository's licenses ([LICENSES/LicenseRef-Excerpts.txt](LICENSES/LicenseRef-Excerpts.txt)) | Government of Karnataka; each line records its source URL |
-| Short excerpts of 275 Karnataka government PDFs of 2001 to 2026 (Legislature, Gazette, Acts, budget papers, district portals, KPSC, KTBS), as glyph codes, and the review page's line images drawn from those codes | `benchmark/lines/*.tsv`, `benchmark/review/index.html` | No license stated; not covered by this repository's licenses ([LICENSES/LicenseRef-Excerpts.txt](LICENSES/LicenseRef-Excerpts.txt)) | Government of Karnataka; each line records its source URL, and `benchmark/documents.tsv` its archive copy |
+| Short excerpts of 274 Karnataka government PDFs of 2001 to 2026 (Legislature, Gazette, Acts, budget papers, district portals, KPSC, KTBS), as glyph codes, and the review page's line images drawn from those codes | `benchmark/lines/*.tsv`, `benchmark/review/index.html` | No license stated; not covered by this repository's licenses ([LICENSES/LicenseRef-Excerpts.txt](LICENSES/LicenseRef-Excerpts.txt)) | Government of Karnataka; each line records its source URL, and `benchmark/documents.tsv` its archive copy |
 
 The Shree-Lipi lines in `conformance/cases/shree-lipi.tsv` were written for kannadi and encoded with its table. No newspaper text is included.
 

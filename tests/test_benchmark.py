@@ -58,6 +58,13 @@ class Lines(unittest.TestCase):
                     self.assertIn(line["found_by"], ("font name", "content"))
         self.assertGreaterEqual(len(seen), 5000)
 
+    def test_no_line_is_latin_text(self):
+        # extract.ascii_only: no Kannada line in any layout has every code below 0x80.
+        for layout in run.LAYOUTS:
+            for r in rows(BENCH / "lines" / f"{layout}.tsv")[1:]:
+                with self.subTest(r[0]):
+                    self.assertFalse(all(int(c, 16) < 0x80 for c in r[2].split()))
+
     def test_runner_reads_the_lines(self):
         cases = run.load_cases(BENCH / "lines")
         self.assertEqual(len(cases), sum(len(rows(BENCH / "lines" / f"{layout}.tsv")) - 1 for layout in run.LAYOUTS))

@@ -1,15 +1,15 @@
 # Legacy converter benchmark: Karnataka government lines
 
-A test set of 5,098 lines of Kannada typed in legacy fonts, taken from 275 public Karnataka government PDFs, each with the Unicode text it should convert to. The expected text is one of the converters' outputs, chosen by what OCR reads in the line as the document's own font draws it. Where 1 converter is the only one that reads a layout, the set checks that converter's output against the page and nothing more; see [Limitations](#limitations). Any converter that speaks the [conformance protocol](../conformance/README.md#the-protocol) can be scored on it.
+A test set of 5,032 lines of Kannada typed in legacy fonts, taken from 274 public Karnataka government PDFs, each with the Unicode text it should convert to. The expected text is one of the converters' outputs, chosen by what OCR reads in the line as the document's own font draws it. Where 1 converter is the only one that reads a layout, the set checks that converter's output against the page and nothing more; see [Limitations](#limitations). Any converter that speaks the [conformance protocol](../conformance/README.md#the-protocol) can be scored on it.
 
 | Layout | Lines | Documents | Confirmed | Likely | Unresolved |
 |---|---|---|---|---|---|
-| Nudi and Baraha (`nudi`) | 2,210 | 223 | 1,711 | 213 | 286 |
-| Akruti (`akruti`) | 953 | 25 | 853 | 66 | 34 |
-| Shree-Lipi (`shree-lipi`) | 421 | 8 | 337 | 19 | 65 |
+| Nudi and Baraha (`nudi`) | 2,194 | 222 | 1,711 | 213 | 270 |
+| Akruti (`akruti`) | 951 | 24 | 853 | 66 | 32 |
+| Shree-Lipi (`shree-lipi`) | 373 | 3 | 337 | 19 | 17 |
 | Nudi B-Akshara (`nudi-b`) | 1,000 | 36 | 682 | 123 | 195 |
 | Kan-Eng (`kan-eng`) | 514 | 17 | 463 | 28 | 23 |
-| **All** | **5,098** | **275** | **4,046** | **449** | **603** |
+| **All** | **5,032** | **274** | **4,046** | **449** | **537** |
 
 ## Files
 
@@ -73,7 +73,7 @@ The first plan was to align documents published both in a legacy font and in Uni
 
 ## Reader check
 
-`review/sample.tsv` is a stratified random sample of 400 lines: for each layout, about half from confirmed lines and a quarter each from likely and unresolved lines, so that the error of each status can be measured. `review/index.html` shows each line image with its expected text; a reader marks it Same or Different, types a correction, and downloads the answers.
+`review/sample.tsv` is a stratified random sample of 382 lines: for each layout, about half from confirmed lines and a quarter each from likely and unresolved lines, so that the error of each status can be measured. It was drawn as 400; the 18 Latin lines dropped later (see the CHANGELOG) were taken out, leaving 4 of the Shree-Lipi unresolved lines. `review/index.html` shows each line image with its expected text; a reader marks it Same or Different, types a correction, and downloads the answers.
 
 ```bash
 python3 benchmark/tools/sample.py bars benchmark/review/sample.tsv answers.tsv
@@ -97,7 +97,7 @@ python3 benchmark/tools/score.py benchmark/lines kannadi.json --label-error nudi
 - **Which converter gave a text can be inferred.** No file records it, but where a layout has 2 candidates, an expected text that differs from 1 converter's output is the other's.
 - **OCR reads Kannada, not typing errors.** Where the source has a typing error that looks like the correct spelling, both OCR models tend to read the correct spelling; the explained-difference step catches most of these, and the rest end up likely or unresolved.
 - **Digits and punctuation are checked loosely**, and Latin words in Nudi B-Akshara and Kan-Eng not at all.
-- **Shree-Lipi is thin.** Government PDFs rarely use it; its 421 lines come from 8 documents, 300 of them from 1 Karnataka Public Service Commission PDF.
+- **Shree-Lipi is thin.** Government PDFs rarely use it; its 373 lines come from 3 documents, 300 of them from 1 Karnataka Public Service Commission PDF.
 - **Documents are not equal.** A few large documents supply many lines; `score.py` resamples documents for that reason.
 - **Archive copies.** For PDFs fetched live, the archive link is the Internet Archive's closest capture, which may be a different version than the copy read, and 11 district PDFs of 2026 have none (`none` in `documents.tsv`); `documents.tsv` gives the SHA-256 of the copy read.
 

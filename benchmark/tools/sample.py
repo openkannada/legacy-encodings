@@ -73,7 +73,8 @@ def wilson(k, n):
 def bars(sample, answers=None):
     """Error-rate table per stratum and an approximate, conservative upper bound per layout.
 
-    Stratum sizes come from the sample file, as drawn, so later status changes do not shift them.
+    Stratum sizes come from the sample file, as drawn, so later status changes do not shift them; lines taken
+    out of the benchmark are taken out of their stratum too.
     With answers, only answered lines count; without, every sampled line counts as right.
     """
     strata = {}

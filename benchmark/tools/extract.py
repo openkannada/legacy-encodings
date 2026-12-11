@@ -129,6 +129,11 @@ def content_detection_allowed(font):
     return bool(HIDDEN.match(font) or KANNADA_FAMILY.match(font))
 
 
+def ascii_only(codes):
+    """Codes all below 0x80: Latin text, which every layout also reads as Kannada letters."""
+    return all(c < 0x80 for c in codes)
+
+
 def segments(glyphs):
     """Splits glyphs, in drawing order, into runs on one baseline that move rightward."""
     runs, cur = [], []
@@ -247,7 +252,7 @@ def main():
             if len(layouts) == 1 and None not in layouts:
                 layout, how = layouts.pop(), "font name"
             else:
-                if not all(content_detection_allowed(f) for f in fonts):
+                if not all(content_detection_allowed(f) for f in fonts) or ascii_only(codes):
                     continue
                 layout, how = kle.detect(codes, TABLES), "content"
             r = kle.read(codes, TABLES[layout], kannada_digits=any(d for _, d in named))
