@@ -22,14 +22,20 @@ Tiers (export.py names them):
   B  likely: the best candidate has exactly 1 unexplained edit and every other candidate more; or it
      ties with no unexplained edit but wins on an exact reading by an engine, then on closeness to
      the readings, then on the digit script the font draws (section 7.1)
-  C  unresolved: anything else, or the agreeing outputs differ in a joiner the profile keeps;
-     the expected text is a guess, for a Kannada reader
+  C  unresolved: anything else, or the agreeing outputs differ in a joiner the profile keeps and
+     none has the joiners the codes give (section 5.5); the expected text is a guess, for a
+     Kannada reader
+
+OCR cannot see a joiner, so where the agreeing outputs differ only in joiners, the one with the
+joiners the reference reader writes for the line's codes is the expected text.
 """
 import difflib
+import functools
 import json
 import sys
 
 import paths  # noqa: F401  (puts the reference reader on the path)
+import kle  # noqa: E402
 from normalize import canonical  # noqa: E402
 
 JOINERS = {"\u200c", "\u200d"}
@@ -123,6 +129,25 @@ def evidence(cand_text, crop, renders, bilingual=True):
     return total, direct, detail
 
 
+def drawing(text):
+    """The text as OCR and the reader compare it: canonical, ಂ for a zero after a letter, no spaces."""
+    return "".join(as_anusvara(canonical(text)).split())
+
+
+@functools.cache
+def tables():
+    return kle.load_tables()
+
+
+def from_codes(line):
+    """The drawing of the reference reader's text for the line's codes, or None without codes."""
+    if not line.get("codes") or line.get("layout") not in kle.ORDER:
+        return None
+    codes = [int(c, 16) for c in line["codes"].split()]
+    table = tables()[line["layout"]]
+    return drawing(kle.read(codes, table, kannada_digits=line.get("kannada_digits", False)).text)
+
+
 def decide(line, cand, ocr):
     outs = {k: v for k, v in cand["outputs"].items() if v}
     if not outs:
@@ -140,9 +165,10 @@ def decide(line, cand, ocr):
     groups = {}
     for name, text in sorted(outs.items()):
         groups.setdefault(key(as_anusvara(canonical(text))), []).append(text)
+    coded = from_codes(line)
     scored = []
     for texts in groups.values():
-        text = min(texts, key=misfit)
+        text = min(texts, key=lambda t: (misfit(t), drawing(t) != coded))
         total, direct, detail = evidence(text, ocr["crop"], ocr["renders"].get(text), bilingual)
         read = any(v == 0 for v in direct.values())
         scored.append({"total": total, "order": (total, not read, sum(direct.values()), misfit(text)),
@@ -156,7 +182,7 @@ def decide(line, cand, ocr):
         # font's digits break it, and never into confirmed.
         tied = [r for r in rivals if r["total"] == best["total"]]
         tier = "B" if best["total"] == 0 and all(r["order"] > best["order"] for r in tied) else "C"
-    if len({"".join(as_anusvara(canonical(t)).split()) for t in best["texts"]}) > 1:
+    if len({drawing(t) for t in best["texts"]}) > 1 and drawing(best["text"]) != coded:
         # The outputs differ only in a joiner the profile keeps, which changes the drawing but not the OCR key.
         tier = "C"
     agree = sorted(n for n, v in outs.items() if v in best["texts"])
