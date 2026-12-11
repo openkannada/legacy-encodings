@@ -35,7 +35,7 @@ The headline figures count verified, read and written lines only.
 
 ### Edge cases
 
-`tools/edge_cases.py` breaks each of 41 rules of the reference reader in turn and keeps 2 inputs whose result changes, from a short list of picked inputs and then random ones, so each of those rules is tested by at least 2 cases. The expected result of each, including the unknown positions and malformed ranges, comes from kannadi. A test checks that breaking any listed rule still fails at least 1 edge case. The cases also exercise the 2 reading options. A rule that is not in the list is not guaranteed a case; adding one means adding its mutation to the list.
+`tools/edge_cases.py` breaks each of 41 rules of the reference reader in turn and keeps 2 random inputs whose result changes, or takes them from a short list of picked inputs when random ones do not reach the rule, so each of those rules is tested by at least 2 cases. The expected result of each, including the unknown positions and malformed ranges, comes from kannadi. A test checks that breaking any listed rule still fails at least 1 edge case. The cases also exercise the 2 reading options. A rule that is not in the list is not guaranteed a case; adding one means adding its mutation to the list.
 
 ## The protocol
 
