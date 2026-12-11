@@ -32,7 +32,7 @@ The benchmark set, by layout. The expected text of each line is the converter ou
 | Kan-Eng | 514 | 17 | 463 | 28 | 23 |
 | **All** | **5,032** | **274** | **4,046** | **449** | **537** |
 
-On the conformance suite, the reference reader and kannadi give the same response to all 3,826 requests and to 82,500 random code sequences, and both conform to section 8 of the specification: 791 test lines (651 from public documents, 140 written for the tests), 82 edge cases and 47 font names ([conformance/RESULTS.md](conformance/RESULTS.md)).
+On the conformance suite, the reference reader and kannadi give the same response to all 3,838 requests and to 82,500 random code sequences, and both conform to section 8 of the specification: 791 test lines (651 from public documents, 140 written for the tests), 94 edge cases and 47 font names ([conformance/RESULTS.md](conformance/RESULTS.md)).
 
 ## Contents
 
@@ -43,7 +43,7 @@ On the conformance suite, the reference reader and kannadi give the same respons
 | [tables/fonts.json](tables/fonts.json) | Font-name rules for finding a layout, with examples |
 | [schema/layout.schema.json](schema/layout.schema.json) | JSON Schema for the JSON tables |
 | [tools/tables.py](tools/tables.py) | Copies the tables from kannadi, builds the JSON and checks every table rule |
-| [conformance/](conformance/) | 791 test lines (651 from public documents, 140 written for the tests), 82 edge cases, the runner and its protocol, and [measured results](conformance/RESULTS.md) |
+| [conformance/](conformance/) | 791 test lines (651 from public documents, 140 written for the tests), 94 edge cases, the runner and its protocol, and [measured results](conformance/RESULTS.md) |
 | [reference/kle.py](reference/kle.py) | A reference reader in Python, written from the specification |
 | [benchmark/](benchmark/) | 5,032 lines from 274 Karnataka government PDFs, with expected texts chosen by OCR of each line as its own font draws it, a reader review page and a data card |
 | [adapters/kannadi](adapters/kannadi) | kannadi behind the conformance protocol |

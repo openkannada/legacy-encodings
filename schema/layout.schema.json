@@ -123,6 +123,7 @@
             "arka",
             "mod",
             "aspirate",
+            "nukta",
             "ignore",
             "literal"
           ]
@@ -142,6 +143,7 @@
                 "enum": [
                   "arka",
                   "aspirate",
+                  "nukta",
                   "ignore"
                 ]
               }
@@ -186,7 +188,8 @@
                   "base",
                   "mod",
                   "ignore",
-                  "literal"
+                  "literal",
+                  "nukta"
                 ]
               }
             }

@@ -7,79 +7,91 @@ edge-002	read	akruti	kannada_digits	20 BD	{"malformed": [[1, 2]], "text": " ೃ"
 edge-003	read	nudi-b	zero_as_anusvara	31 FA 20 A6 D0 A6 20 A4 D0 A5 D4	{"malformed": [[1, 3], [4, 5]], "text": "1್ಸ ಯ ಝ", "unknown": []}	5.2	white space starts no match outside a syllable
 edge-004	read	akruti	zero_as_anusvara	20 23 23 09 DE EE F3 D2 D2	{"malformed": [[1, 3], [3, 5], [10, 15]], "text": " ್ಖ್ಖ\tಶ್ರೀರಿು್Ò", "unknown": [8]}	5.3	a second virama is rejected
 edge-005	read	shree-lipi	zero_as_anusvara	D5 4B 70 EF EF E1 BE CA C3 E6 6B E3 7E	{"malformed": [[0, 2], [3, 9], [9, 10]], "text": "್ಸಓಟ್ಮು್ïವಝೊಣಿ", "unknown": [4]}	5.3	a second virama is rejected
-edge-006	read	nudi	zero_as_anusvara	BF 75 F0 F0 20 E3 56 D5 DC	{"malformed": [[1, 5], [6, 8]], "text": "ೞರ್ಣð ್ಭಗ್ಞ್ಥಿ", "unknown": [3]}	5.3	a second arkavattu is rejected
-edge-007	read	nudi	zero_as_anusvara	AC C4 76 E5 E8 50 F0 F0 E4	{"malformed": [[2, 7], [7, 13]], "text": "ಯಿತ್ಯ್ಲರ್ಕ್ಮð", "unknown": [7]}	5.3	a second arkavattu is rejected
-edge-008	read	kan-eng	zero_as_anusvara	A2 81 39 E1 35 8C B6 FE FB FB	{"malformed": [[3, 4], [5, 6], [6, 8]], "text": "ಜಆ9ು5ಂಥû", "unknown": [9]}	5.3	a mahaprana stroke on another letter is rejected
-edge-009	read	nudi	kannada_digits,zero_as_anusvara	C8 EC 6A 68 C4 ED 20 65 73 CE 55	{"malformed": [[0, 1], [1, 3], [8, 12], [12, 13]], "text": "ೃ್ಸಝ್ಹಿ ಜ್ಗsಗ", "unknown": [8]}	5.3	a mahaprana stroke on another letter is rejected
-edge-010	read	shree-lipi		D6 C1 E3 61 F4 31 A0 73 73 DA	{"malformed": [[0, 1], [9, 10], [10, 11]], "text": "ಹಯೊಚ್ತೖ1 ಠಠಳಿ", "unknown": []}	5.3	a subscript that carries a vowel sign signs the syllable
-edge-011	read	akruti	zero_as_anusvara	CF F9 EE FB 27 C5 4C 4C 4C AF	{"malformed": [[0, 1]], "text": "ಬಳಿರಿಸಿ’ಭ್ಥ್ಥ್ಥ್ಕೃ", "unknown": []}	5.3	a subscript that carries a vowel sign signs the syllable
-edge-012	read	nudi-b	zero_as_anusvara	4D C6 FF 39 91 71 C8 DC 65	{"malformed": [[1, 2], [3, 4], [5, 8]], "text": "Mಶ9ಕqಷ್ಕe", "unknown": []}	5.3	ignore entries write nothing
-edge-013	read	akruti	zero_as_anusvara	39 2D A0 0A 6D EF 40 EF D8	{"malformed": [], "text": "9 \nಜಠ್ಜಿಠಿಖಿ", "unknown": []}	5.3	ignore entries write nothing
-edge-014	read	kan-eng	zero_as_anusvara	F3 55 77	{"malformed": [], "text": "ಖUw", "unknown": []}	5.3	a literal closes the syllable
-edge-015	read	kan-eng	zero_as_anusvara	7E 20 7E 94 41 41 42 CB	{"malformed": [[0, 2], [3, 5], [10, 11]], "text": "್ಕ ್ಕಕಿAABಶ", "unknown": []}	5.3	a literal closes the syllable
-edge-016	read	nudi	zero_as_anusvara	BF 75 F0 F0 20 E3 56 D5 DC	{"malformed": [[1, 5], [6, 8]], "text": "ೞರ್ಣð ್ಭಗ್ಞ್ಥಿ", "unknown": [3]}	5.3	rejected codes are kept
-edge-017	read	kan-eng	zero_as_anusvara	A2 81 39 E1 35 8C B6 FE FB FB	{"malformed": [[3, 4], [5, 6], [6, 8]], "text": "ಜಆ9ು5ಂಥû", "unknown": [9]}	5.3	rejected codes are kept
-edge-018	read	akruti	kannada_digits	20 BD	{"malformed": [[1, 2]], "text": " ೃ", "unknown": []}	5.4	a stray sign is written
-edge-019	read	akruti	zero_as_anusvara	6E B3 0E F1 83	{"malformed": [[2, 3]], "text": "ೠ\u000eೌ೩", "unknown": [2]}	5.4	a stray sign is written
-edge-020	read	kan-eng		98	{"malformed": [[0, 2]], "text": "್ಗ", "unknown": []}	5.4	a stray subscript is written with viramas
-edge-021	read	shree-lipi	zero_as_anusvara	CF 24 BE 24 BE 24 BE 3E 3E	{"malformed": [[0, 2], [2, 4], [4, 6], [6, 8]], "text": "್ಶ್ಮ್ಮ್ಮ।।", "unknown": []}	5.4	a stray subscript is written with viramas
-edge-022	read	shree-lipi	zero_as_anusvara	AA 12 7B 44 4B CE FB CF 39 30	{"malformed": [[0, 2], [9, 14]], "text": "್ದ\u0012ಢಿಈಓಶಿಕ್ಷ್ಶ90", "unknown": [1]}	5.5	the cluster takes consonants joined by the virama
-edge-023	read	shree-lipi	zero_as_anusvara	FE A1 C3 DC 6B E1 AA C3 DC 6B E5 CA DC E5 BA B5 BD	{"malformed": [[0, 5], [8, 9], [9, 12]], "text": "ಜ್ಞ್ಣಝ್ದಝಮ್ಬಫ್ಭಿ", "unknown": []}	5.5	the cluster takes consonants joined by the virama
-edge-024	read	akruti	zero_as_anusvara	79 DE 23 5E CA 25	{"malformed": [[0, 1]], "text": "ತಶ್ಖ್ಶ್ರೀಜಿಅ", "unknown": []}	5.5	a final ra stays after the subscripts
-edge-025	read	akruti	zero_as_anusvara	56 C5 57 79 DE DF A0 30 20	{"malformed": [[0, 2], [2, 5], [5, 6]], "text": "್ಭಭ್ಮತಶ್ಪ್ರ್ರೀ 0 ", "unknown": []}	5.5	a final ra stays after the subscripts
-edge-026	read	nudi	zero_as_anusvara	BF 75 F0 F0 20 E3 56 D5 DC	{"malformed": [[1, 5], [6, 8]], "text": "ೞರ್ಣð ್ಭಗ್ಞ್ಥಿ", "unknown": [3]}	5.5	the arkavattu is written first
-edge-027	read	akruti	zero_as_anusvara	C7 CC C3 D9 66 2D CB 2D	{"malformed": [[0, 1], [1, 2], [3, 6]], "text": "ಣಯಖರ್ಖ", "unknown": []}	5.5	the arkavattu is written first
-edge-028	read	nudi	zero_as_anusvara	A6 C3 E7 D5 B9 D4 D5	{"malformed": [], "text": "ಪ್ರ್ಞೀಸ್ಝ್ಞಿ", "unknown": []}	5.5	the syllable is normalized to NFC
-edge-029	read	shree-lipi		DB C2 09 30 4C 73 CB E0 02	{"malformed": [[0, 2], [2, 4], [7, 8]], "text": "್ಳ್ಯ\t0ಔಠವೀ\u0002", "unknown": [8]}	5.5	the syllable is normalized to NFC
-edge-030	read	akruti	zero_as_anusvara	FE CC EA B3 93 75	{"malformed": [[5, 6]], "text": "ಹಿಯೊ“ಜ", "unknown": []}	5.5	a shape that needs a sign is malformed without one
-edge-031	read	kan-eng	zero_as_anusvara	7E 20 7E 94 41 41 42 CB	{"malformed": [[0, 2], [3, 5], [10, 11]], "text": "್ಕ ್ಕಕಿAABಶ", "unknown": []}	5.5	a shape that needs a sign is malformed without one
-edge-032	read	shree-lipi	zero_as_anusvara	52 31 D1 D1 CA E6 E1 F5 20 C6	{"malformed": [[0, 2], [7, 12]], "text": "್ಕ1ಷಿಷಿಮ್ತೆೃ ಲ", "unknown": []}	5.5	2 vowel signs are malformed
-edge-033	read	nudi	zero_as_anusvara	AA C0 C4 BC B2 41 69 C9 C4 C5	{"malformed": [[1, 2], [4, 7]], "text": "ಮಳಶಿಯೆು", "unknown": []}	5.5	2 vowel signs are malformed
-edge-034	read	akruti	zero_as_anusvara	D6 6A D6 4F EA 20 BD	{"malformed": [[0, 1], [2, 3], [3, 5]], "text": "ಾjಾಏೈ", "unknown": [1]}	5.5	sign joins join vowel sign parts typed apart
-edge-035	read	akruti	zero_as_anusvara	6C AE 45 F1 EA AD F9 10 F9	{"malformed": [[0, 5], [5, 10]], "text": "ಛ್ತ್ವಇ್ಕೌೈಳಿ\u0010ಳಿ", "unknown": [7]}	5.5	sign joins join vowel sign parts typed apart
-edge-036	read	shree-lipi	kannada_digits,zero_as_anusvara	C1 E3 AF 85	{"malformed": [[2, 5]], "text": "ಯೊನಿ್", "unknown": []}	5.5	a vowel sign with a virama is malformed
-edge-037	read	shree-lipi	zero_as_anusvara	F1 EA 85 CD 8C C3 DC 6B E1 99	{"malformed": [[0, 3], [4, 5]], "text": "ತೃ್‌ಶŒಝ", "unknown": [4]}	5.5	a vowel sign with a virama is malformed
-edge-038	read	kan-eng	zero_as_anusvara	3F AB B6 FE FB E4 8D 8D 62 81 D7 BA	{"malformed": [[3, 7], [9, 12]], "text": "?ಟಿಥೂಃಃbಆಳ್ಪ", "unknown": []}	5.5	a repeated modifier is malformed
-edge-039	read	akruti	zero_as_anusvara	20 C0 C3 AA AA AA E8 30 30 73 20	{"malformed": [[1, 8]], "text": " ಮ್ತೖಂಂಂ00ಟಿ ", "unknown": []}	5.5	a repeated modifier is malformed
-edge-040	read	nudi	zero_as_anusvara	75 4C C2 31 0A C2 C2 A2 43 57	{"malformed": [[0, 1], [1, 3], [5, 6], [6, 7], [10, 11]], "text": "ಣಐಿ1\nಿಿದಿಅಘ", "unknown": []}	5.5	marks on a vowel letter are malformed
-edge-041	read	kan-eng	zero_as_anusvara	CA 88 9C B4 FE FB 8D	{"malformed": [[2, 5]], "text": "ವಿಐ್ಚಥಿಃ", "unknown": []}	5.5	marks on a vowel letter are malformed
-edge-042	read	nudi	zero_as_anusvara	BF 75 F0 F0 20 E3 56 D5 DC	{"malformed": [[1, 5], [6, 8]], "text": "ೞರ್ಣð ್ಭಗ್ಞ್ಥಿ", "unknown": [3]}	5.5	the malformed range includes the rejected codes
-edge-043	read	kan-eng	zero_as_anusvara	A2 81 39 E1 35 8C B6 FE FB FB	{"malformed": [[3, 4], [5, 6], [6, 8]], "text": "ಜಆ9ು5ಂಥû", "unknown": [9]}	5.5	the malformed range includes the rejected codes
-edge-044	read	nudi	zero_as_anusvara	AA C9 C4 55 70 30 70 AE AF	{"malformed": [[2, 3], [9, 10]], "text": "ಮೆಗಠಿಂಠಿಲಲ", "unknown": []}	5.6	zero as anusvara
-edge-045	read	nudi	zero_as_anusvara	67 30 62 E6 31 61 61 61 86	{"malformed": [[0, 1], [2, 5]], "text": "ರಂಛ್ರ1ಚಿಚಿಚಿ।", "unknown": []}	5.6	zero as anusvara
-edge-046	read	kan-eng	zero_as_anusvara	D5 30 6F 41	{"malformed": [], "text": "ಹಿ0oA", "unknown": []}	5.6	zero as anusvara needs a letter or base next
-edge-047	read	kan-eng	zero_as_anusvara	C5 6B E4 30 E4	{"malformed": [[3, 4], [5, 6]], "text": "ರಿkೂ0ೂ", "unknown": []}	5.6	zero as anusvara needs a letter or base next
-edge-048	read	shree-lipi	zero_as_anusvara	30 4E D1 09 D1 64 F9	{"malformed": [], "text": "0ಘೆಷಿ\tಷಿಛೖ", "unknown": []}	5.6	zero as anusvara needs a letter character before
-edge-049	read	nudi-b	kannada_digits,zero_as_anusvara	30 A6 D0 A6 A6 D9 D6 A6 D9 D6 D0	{"malformed": [[1, 2]], "text": "೦ಯಯೊಯೊ", "unknown": []}	5.6	zero as anusvara needs a letter character before
-edge-050	read	shree-lipi	kannada_digits,zero_as_anusvara	A5 7C 40 DB 09 31	{"malformed": [[0, 1]], "text": "ಥಣ್ಳಃ\t೧", "unknown": []}	5.6	Kannada digits
-edge-051	read	kan-eng	kannada_digits,zero_as_anusvara	B6 FE FB E2 31 31	{"malformed": [], "text": "ಥು೧೧", "unknown": []}	5.6	Kannada digits
-edge-052	read	akruti	kannada_digits	20 BD	{"malformed": [[1, 2]], "text": " ೃ", "unknown": []}	5.6	passing characters are not reported
-edge-053	read	nudi-b	zero_as_anusvara	20	{"malformed": [], "text": " ", "unknown": []}	5.6	passing characters are not reported
-edge-054	read	akruti		A0 EA F2 20 F2 39 B7	{"malformed": [[1, 2], [2, 3], [4, 5]], "text": " ೊ ೂ9ಲ", "unknown": []}	3.3	only syllables are normalized
-edge-055	read	shree-lipi	kannada_digits	72 9F BD 69 30 E6 F9 AF	{"malformed": [[0, 2], [8, 9], [9, 10]], "text": "್ಟಬ್ಭಜಿ೦ೈನಿ", "unknown": []}	3.3	only syllables are normalized
-edge-056	read	akruti		42 F1 59 6B 64 39 03 A0 58 EE	{"malformed": [[0, 2], [2, 3], [4, 5], [5, 6], [9, 11]], "text": "್ಝೌಐಚಕ9\u0003 ್ಯರಿ", "unknown": [6]}	5.2	every white-space code starts no match outside a syllable
-edge-057	read	akruti	zero_as_anusvara	20 51 2B 58 B6 0A A0 E8	{"malformed": [[1, 3], [3, 5], [5, 7], [11, 14]], "text": " ್ನ್ಚ್ಯಲಿ\n ್ತೖ", "unknown": []}	5.2	every white-space code starts no match outside a syllable
-edge-058	read	akruti	zero_as_anusvara	0A F8 20 31 CB 6E B3 D2 FF	{"malformed": [[1, 3], [6, 9]], "text": "\n್ಕ 1Ëೠ್ಃ", "unknown": [4]}	5.5	modifiers come after the virama
-edge-059	read	nudi	zero_as_anusvara	61 75 42 EF BE A5 C1 31 6A 41 69 C0 C4	{"malformed": [], "text": "ಚಿಣ್ಃಱಪಾ1ರಿಯ", "unknown": []}	5.5	modifiers come after the virama
-edge-060	read	nudi-b	zero_as_anusvara	30 C8 BC 20 A6 D0 A6 30 20 A6 D0 A6 A2 CE	{"malformed": [[1, 2], [4, 5], [7, 8], [8, 9], [9, 10]], "text": "0ಷಪಿಯಂ ಯಜಳ", "unknown": []}	5.6	the zero lookahead skips the white-space refusal
-edge-061	read	nudi-b	zero_as_anusvara	68 A8 B0 73 EA 30 20 A6 D0 D4 EB 31 81 A6 D0 A6	{"malformed": [[4, 6], [12, 13]], "text": "h¨°s್ತಂ ಯ್ಥ1ಯ", "unknown": [1, 2]}	5.6	the zero lookahead skips the white-space refusal
-edge-062	read	nudi	zero_as_anusvara	AA C9 C4 55 70 30 70 AE AF	{"malformed": [[2, 3], [9, 10]], "text": "ಮೆಗಠಿಂಠಿಲಲ", "unknown": []}	5.6	a vowel sign counts as a letter character
-edge-063	read	shree-lipi	zero_as_anusvara	75 77 30 C3 E6 6B E3 30 6D	{"malformed": [[0, 2]], "text": "್ಠಡಿಂಝೊಂಞ", "unknown": []}	5.6	a vowel sign counts as a letter character
-edge-064	read	shree-lipi	zero_as_anusvara	70 62 EF DD DD DD 6F C3 DC 6B E1 C3 DC 6B E1 0A	{"malformed": [[0, 1], [1, 7]], "text": "ಟಚಿಾಾಾ್‌ಟಝಝ\n", "unknown": []}	5.5	a visible virama before a consonant drawn as a subscript keeps a ZWNJ
-edge-065	read	nudi	zero_as_anusvara	BE EF C0 61	{"malformed": [], "text": "ಱ್‌ಚಿ", "unknown": []}	5.5	a visible virama before a consonant drawn as a subscript keeps a ZWNJ
-edge-066	read	kan-eng	zero_as_anusvara	C4 DD A2	{"malformed": [], "text": "ರ್‌ಜ", "unknown": []}	5.5	a visible virama after ra alone keeps a ZWNJ before any consonant
-edge-067	read	nudi-b	zero_as_anusvara	A4 D0 FD C6 D0	{"malformed": [], "text": "ರ್‌ಶ", "unknown": []}	5.5	a visible virama after ra alone keeps a ZWNJ before any consonant
-edge-068	read	kan-eng	zero_as_anusvara	DA EB DD A2	{"malformed": [], "text": "ಕ್ರ್ಜ", "unknown": []}	5.5	ra alone has no virama before it
-edge-069	read	kan-eng	zero_as_anusvara	DA EB DD CB	{"malformed": [[4, 5]], "text": "ಕ್ರ್ಶ", "unknown": []}	5.5	ra alone has no virama before it
-edge-070	read	shree-lipi	zero_as_anusvara	B0 F9 CA E6 E1 85 79 EC 24 D5	{"malformed": [[0, 2], [2, 3], [3, 6], [7, 12]], "text": "್ನೖಮೆ್‌ರ್ಢ್ಸ", "unknown": []}	5.5	an arkavattu puts ra first for the ZWNJ
-edge-071	read	kan-eng	zero_as_anusvara	DA DD A2 C0	{"malformed": [], "text": "ಕ್‌ರ್ಜ", "unknown": []}	5.5	an arkavattu puts ra first for the ZWNJ
-edge-072	read	nudi	zero_as_anusvara	B3 67 EF 48	{"malformed": [], "text": "³ರ್ಊ", "unknown": [0]}	5.5	only a consonant letter takes the ZWNJ
-edge-073	read	shree-lipi	zero_as_anusvara	9F 26 7B 0A 0A BA C3 EF 4C	{"malformed": [[6, 8]], "text": "ಬ-ಢಿ\n\n್ಬರ್ಔ", "unknown": []}	5.5	only a consonant letter takes the ZWNJ
-edge-074	read	nudi	zero_as_anusvara	AD 45 A7 30 44 F2 F6 67 E6	{"malformed": [[4, 7], [7, 11]], "text": "­ಇಬಂರ್ಆರ‍್ರ", "unknown": [0]}	5.5	ra drawn in full with a subscript keeps a ZWJ
-edge-075	read	nudi	zero_as_anusvara	E0 59 E5 AF CD 67 D7	{"malformed": [[0, 2], [5, 8], [8, 12]], "text": "್ಪಙ್ಯಲ್ಖರ‍್ಠ", "unknown": []}	5.5	ra drawn in full with a subscript keeps a ZWJ
-edge-076	detect			98	{"layout": "nudi"}	7.2	malformed syllables count against a layout
-edge-077	detect			F3 55 77	{"layout": "kan-eng"}	7.2	malformed syllables count against a layout
-edge-078	detect			DE 7C 7C F3 6F	{"layout": "akruti"}	7.2	fewer Latin letters wins a tie
-edge-079	detect			BC DF 54	{"layout": "akruti"}	7.2	fewer Latin letters wins a tie
-edge-080	detect			A5 7C 40 DB 09 31	{"layout": "kan-eng"}	7.2	fewer viramas wins a tie
-edge-081	detect			C5 6B E4 30 E4	{"layout": "akruti"}	7.2	fewer viramas wins a tie
+edge-006	read	nudi		6E 6E 6E B0 F2 F2 B5	{"malformed": [[11, 12]], "text": "ಟಿಟಿಟಿರ್ಲಿòಷ", "unknown": [5]}	5.3	a second arkavattu is rejected
+edge-007	read	nudi	zero_as_anusvara	41 69 C9 C6 41 69 C9 C6 41 69 C9 C6 F2 F2 73 30	{"malformed": [], "text": "ಯೊಯೊರ್ಯೊò0", "unknown": [13, 14]}	5.3	a second arkavattu is rejected
+edge-008	read	kan-eng	zero_as_anusvara	A2 81 39 E1 35 8C B6 FE FB FB	{"malformed": [[3, 4], [5, 6], [6, 7]], "text": "ಜಆ9ು5ಂಥ", "unknown": [9]}	5.3	a mahaprana stroke on another letter is reported
+edge-009	read	nudi	kannada_digits,zero_as_anusvara	C7 EC 6A 68 C4 EB 20 65 73 CC 55	{"malformed": [[0, 1], [1, 3], [8, 11], [11, 12]], "text": "ೂ್ಸಝ್ಷಿ ಜ್ಕಗ", "unknown": [8]}	5.3	a mahaprana stroke on another letter is reported
+edge-010	read	nudi	kannada_digits,zero_as_anusvara	FC C3	{"malformed": [[0, 1]], "text": "ೕ", "unknown": [0]}	5.3	a mahaprana stroke with nothing to turn is left out
+edge-011	read	kan-eng	zero_as_anusvara	A2 81 39 E1 35 8C B6 FE FB FB	{"malformed": [[3, 4], [5, 6], [6, 7]], "text": "ಜಆ9ು5ಂಥ", "unknown": [9]}	5.3	a mahaprana stroke with nothing to turn is left out
+edge-012	read	nudi	zero_as_anusvara	78 52 AB 3A 2F 43 F3 F3 86	{"malformed": [[0, 1], [6, 9]], "text": "ಥಖವಿ:/ಅ಼ó।", "unknown": [7]}	5.3	a second nukta is rejected
+edge-013	read	nudi	zero_as_anusvara	F3 39 30 4B F3 F3 B0 41 69 C9 C6 E2 BB	{"malformed": [[0, 1], [3, 6]], "text": "಼90ಏ಼óಲಿಯ್ಬೊಹಿ", "unknown": [5]}	5.3	a second nukta is rejected
+edge-014	read	nudi	zero_as_anusvara	F3 FA F3 4D B5 49 C6 E8 AF 52	{"malformed": [[0, 1], [1, 3], [3, 4], [5, 6], [6, 9], [9, 10]], "text": "಼್ೞ಼ಒಷೠ್ಲಲಖ", "unknown": []}	5.4	a stray nukta is written
+edge-015	read	nudi	zero_as_anusvara	68 0A 31 F9 09 69 F9 F3	{"malformed": [[3, 5], [7, 9], [9, 10]], "text": "h\n1್ಱ\ti್ಱ಼", "unknown": [0, 5]}	5.4	a stray nukta is written
+edge-016	read	shree-lipi	zero_as_anusvara	41 70 31 40 20 31 B1 B1 AA F4	{"malformed": [[1, 2], [3, 4], [6, 7]], "text": "ಅಟ1ಃ 1ಪಪ್ದ್ತೖ", "unknown": []}	5.3	a subscript that carries a vowel sign signs the syllable
+edge-017	read	shree-lipi		D6 C1 E3 61 F4 31 A0 73 73 DA	{"malformed": [[0, 1], [9, 10], [10, 11]], "text": "ಹಯೊಚ್ತೖ1 ಠಠಳಿ", "unknown": []}	5.3	a subscript that carries a vowel sign signs the syllable
+edge-018	read	nudi-b	zero_as_anusvara	4D C6 FF 39 91 71 C8 DC 65	{"malformed": [[1, 2], [3, 4], [5, 8]], "text": "Mಶ9ಕqಷ್ಕe", "unknown": []}	5.3	ignore entries write nothing
+edge-019	read	akruti	zero_as_anusvara	39 2D A0 0A 6D EF 40 EF D8	{"malformed": [], "text": "9 \nಜಠ್ಜಿಠಿಖಿ", "unknown": []}	5.3	ignore entries write nothing
+edge-020	read	kan-eng	zero_as_anusvara	F3 55 77	{"malformed": [], "text": "ಖUw", "unknown": []}	5.3	a literal closes the syllable
+edge-021	read	kan-eng	zero_as_anusvara	7E 20 7E 94 41 41 42 CB	{"malformed": [[0, 2], [3, 5], [10, 11]], "text": "್ಕ ್ಕಕಿAABಶ", "unknown": []}	5.3	a literal closes the syllable
+edge-022	read	nudi	zero_as_anusvara	78 52 AB 3A 2F 43 F3 F3 86	{"malformed": [[0, 1], [6, 9]], "text": "ಥಖವಿ:/ಅ಼ó।", "unknown": [7]}	5.3	rejected codes are kept
+edge-023	read	akruti	zero_as_anusvara	20 23 23 09 DE EE F3 D2 D2	{"malformed": [[1, 3], [3, 5], [10, 15]], "text": " ್ಖ್ಖ\tಶ್ರೀರಿು್Ò", "unknown": [8]}	5.3	rejected codes are kept
+edge-024	read	akruti	kannada_digits	20 BD	{"malformed": [[1, 2]], "text": " ೃ", "unknown": []}	5.4	a stray sign is written
+edge-025	read	akruti	zero_as_anusvara	6E B3 0E F1 83	{"malformed": [[2, 3]], "text": "ೠ\u000eೌ೩", "unknown": [2]}	5.4	a stray sign is written
+edge-026	read	kan-eng		98	{"malformed": [[0, 2]], "text": "್ಗ", "unknown": []}	5.4	a stray subscript is written with viramas
+edge-027	read	shree-lipi	zero_as_anusvara	CF 24 BE 24 BE 24 BE 3E 3E	{"malformed": [[0, 2], [2, 4], [4, 6], [6, 8]], "text": "್ಶ್ಮ್ಮ್ಮ।।", "unknown": []}	5.4	a stray subscript is written with viramas
+edge-028	read	shree-lipi	zero_as_anusvara	AA 12 7B 44 4B CE FB CF 39 30	{"malformed": [[0, 2], [9, 14]], "text": "್ದ\u0012ಢಿಈಓಶಿಕ್ಷ್ಶ90", "unknown": [1]}	5.5	the cluster takes consonants joined by the virama
+edge-029	read	shree-lipi	zero_as_anusvara	67 36 FB BD 43	{"malformed": [[2, 7]], "text": "ಜ6ಕ್ಷ್ಭಇ", "unknown": []}	5.5	the cluster takes consonants joined by the virama
+edge-030	read	akruti	kannada_digits,zero_as_anusvara	FC 3F DE 22 F4 B8 E7 5C 4C	{"malformed": [[1, 8]], "text": "?ಶ್ಕ್ರೀೖಷ್ತ್ರ್ಳ್ಥಿ", "unknown": [0]}	5.5	a final ra stays after the subscripts
+edge-031	read	akruti	zero_as_anusvara	AE 58 E6 46 DE 51	{"malformed": [[0, 4], [4, 6], [6, 8], [8, 10]], "text": "್ತ್ವ್ಯ್ಛ್ಠಶ್ನ್ರೀ", "unknown": []}	5.5	a final ra stays after the subscripts
+edge-032	read	akruti	zero_as_anusvara	C7 CC C3 D9 66 2D CB 2D	{"malformed": [[0, 1], [1, 2], [3, 6]], "text": "ಣಯಖರ್ಖ", "unknown": []}	5.5	the arkavattu is written first
+edge-033	read	akruti	zero_as_anusvara	64 46 CB	{"malformed": [[0, 5]], "text": "ರ್ಕ್ಠ", "unknown": []}	5.5	the arkavattu is written first
+edge-034	read	nudi	zero_as_anusvara	BE CB F3 61	{"malformed": [], "text": "ಱ಼ೌಚಿ", "unknown": []}	5.5	the nukta follows the first letter
+edge-035	read	nudi	zero_as_anusvara	78 52 AB 3A 2F 43 F3 F3 86	{"malformed": [[0, 1], [6, 9]], "text": "ಥಖವಿ:/ಅ಼ó।", "unknown": [7]}	5.5	the nukta follows the first letter
+edge-036	read	shree-lipi		DB C2 09 30 4C 73 CB E0 02	{"malformed": [[0, 2], [2, 4], [7, 8]], "text": "್ಳ್ಯ\t0ಔಠವೀ\u0002", "unknown": [8]}	5.5	the syllable is normalized to NFC
+edge-037	read	nudi	zero_as_anusvara	A3 CF A9 A9 C3 C3 AA C9 C6	{"malformed": [[0, 3], [5, 8]], "text": "ನ್ಘಬಿಬೀೕಮೊ", "unknown": []}	5.5	the syllable is normalized to NFC
+edge-038	read	akruti	zero_as_anusvara	FE CC EA B3 93 75	{"malformed": [[5, 6]], "text": "ಹಿಯೊ“ಜ", "unknown": []}	5.5	a shape that needs a sign is malformed without one
+edge-039	read	kan-eng	zero_as_anusvara	7E 20 7E 94 41 41 42 CB	{"malformed": [[0, 2], [3, 5], [10, 11]], "text": "್ಕ ್ಕಕಿAABಶ", "unknown": []}	5.5	a shape that needs a sign is malformed without one
+edge-040	read	shree-lipi	zero_as_anusvara	52 31 D1 D1 CA E6 E1 F5 20 C6	{"malformed": [[0, 2], [7, 12]], "text": "್ಕ1ಷಿಷಿಮ್ತೆೃ ಲ", "unknown": []}	5.5	2 vowel signs are malformed
+edge-041	read	nudi	zero_as_anusvara	AA C0 C4 BC B2 41 69 C9 C4 C4	{"malformed": [[1, 2], [4, 7]], "text": "ಮಳಶಿಯೆು", "unknown": []}	5.5	2 vowel signs are malformed
+edge-042	read	akruti	zero_as_anusvara	E9 BE EA AF 46 FC F1 C1 DA E4	{"malformed": [[1, 9], [9, 10]], "text": "।ನ್ಕ್ಠಿೈೌಫಡಿಚಿ", "unknown": [5]}	5.5	sign joins join vowel sign parts typed apart
+edge-043	read	akruti	zero_as_anusvara	D6 6A D6 4F EA 20 BD	{"malformed": [[0, 1], [2, 3], [3, 5]], "text": "ಾjಾಏೈ", "unknown": [1]}	5.5	sign joins join vowel sign parts typed apart
+edge-044	read	shree-lipi	kannada_digits,zero_as_anusvara	C1 E3 AF 85	{"malformed": [[2, 5]], "text": "ಯೊನಿ್", "unknown": []}	5.5	a vowel sign with a virama is malformed
+edge-045	read	shree-lipi	zero_as_anusvara	F1 EA 85 CD 8C C3 DC 6B E1 99	{"malformed": [[0, 3], [4, 5]], "text": "ತೃ್‌ಶŒಝ", "unknown": [4]}	5.5	a vowel sign with a virama is malformed
+edge-046	read	kan-eng	zero_as_anusvara	3F AB B6 FE FB E4 8D 8D 62 81 D7 BA	{"malformed": [[3, 7], [9, 12]], "text": "?ಟಿಥೂಃಃbಆಳ್ಪ", "unknown": []}	5.5	a repeated modifier is malformed
+edge-047	read	akruti	zero_as_anusvara	20 C0 C3 AA AA AA E8 30 30 73 20	{"malformed": [[1, 8]], "text": " ಮ್ತೖಂಂಂ00ಟಿ ", "unknown": []}	5.5	a repeated modifier is malformed
+edge-048	read	nudi	zero_as_anusvara	75 4C C1 31 0A C1 C1 A2 43 57	{"malformed": [[0, 1], [1, 3], [5, 6], [6, 7], [10, 11]], "text": "ಣಐಾ1\nಾಾದಿಅಘ", "unknown": []}	5.5	marks on a vowel letter are malformed
+edge-049	read	kan-eng	zero_as_anusvara	CA 88 9C B4 FE FB 8D	{"malformed": [[2, 5]], "text": "ವಿಐ್ಚಥಿಃ", "unknown": []}	5.5	marks on a vowel letter are malformed
+edge-050	read	nudi	zero_as_anusvara	78 52 AB 3A 2F 43 F3 F3 86	{"malformed": [[0, 1], [6, 9]], "text": "ಥಖವಿ:/ಅ಼ó।", "unknown": [7]}	5.5	a nukta not on a consonant is malformed
+edge-051	read	nudi	zero_as_anusvara	F3 39 30 4B F3 F3 B0 41 69 C9 C6 E2 BB	{"malformed": [[0, 1], [3, 6]], "text": "಼90ಏ಼óಲಿಯ್ಬೊಹಿ", "unknown": [5]}	5.5	a nukta not on a consonant is malformed
+edge-052	read	nudi	zero_as_anusvara	6A F3 D1	{"malformed": [[0, 6]], "text": "ರ಼‍್ಚಿ", "unknown": []}	5.5	a nukta on ra drawn in full is malformed
+edge-053	read	nudi	zero_as_anusvara	75 B6 6A EA F3 6D 39 E6	{"malformed": [[0, 1], [3, 9], [9, 10], [11, 13]], "text": "ಣಷಿರ಼‍್ಶಿಟ9್ರ", "unknown": []}	5.5	a nukta on ra drawn in full is malformed
+edge-054	read	nudi	zero_as_anusvara	78 52 AB 3A 2F 43 F3 F3 86	{"malformed": [[0, 1], [6, 9]], "text": "ಥಖವಿ:/ಅ಼ó।", "unknown": [7]}	5.5	the malformed range includes the rejected codes
+edge-055	read	akruti	zero_as_anusvara	20 23 23 09 DE EE F3 D2 D2	{"malformed": [[1, 3], [3, 5], [10, 15]], "text": " ್ಖ್ಖ\tಶ್ರೀರಿು್Ò", "unknown": [8]}	5.5	the malformed range includes the rejected codes
+edge-056	read	nudi	zero_as_anusvara	AA C9 C4 55 70 30 70 AE AF	{"malformed": [[2, 3], [9, 10]], "text": "ಮೆಗಠಿಂಠಿಲಲ", "unknown": []}	5.6	zero as anusvara
+edge-057	read	nudi	zero_as_anusvara	67 30 62 E6 31 61 61 61 86	{"malformed": [[0, 1], [2, 5]], "text": "ರಂಛ್ರ1ಚಿಚಿಚಿ।", "unknown": []}	5.6	zero as anusvara
+edge-058	read	kan-eng	zero_as_anusvara	D5 30 6F 41	{"malformed": [], "text": "ಹಿ0oA", "unknown": []}	5.6	zero as anusvara needs a letter or base next
+edge-059	read	kan-eng	zero_as_anusvara	C5 6B E4 30 E4	{"malformed": [[3, 4], [5, 6]], "text": "ರಿkೂ0ೂ", "unknown": []}	5.6	zero as anusvara needs a letter or base next
+edge-060	read	shree-lipi	zero_as_anusvara	30 4E D1 09 D1 64 F9	{"malformed": [], "text": "0ಘೆಷಿ\tಷಿಛೖ", "unknown": []}	5.6	zero as anusvara needs a letter character before
+edge-061	read	nudi-b	kannada_digits,zero_as_anusvara	30 A6 D0 A6 A6 D9 D6 A6 D9 D6 D0	{"malformed": [[1, 2]], "text": "೦ಯಯೊಯೊ", "unknown": []}	5.6	zero as anusvara needs a letter character before
+edge-062	read	shree-lipi	kannada_digits,zero_as_anusvara	A5 7C 40 DB 09 31	{"malformed": [[0, 1]], "text": "ಥಣ್ಳಃ\t೧", "unknown": []}	5.6	Kannada digits
+edge-063	read	kan-eng	kannada_digits,zero_as_anusvara	B6 FE FB E2 31 31	{"malformed": [], "text": "ಥು೧೧", "unknown": []}	5.6	Kannada digits
+edge-064	read	akruti	kannada_digits	20 BD	{"malformed": [[1, 2]], "text": " ೃ", "unknown": []}	5.6	passing characters are not reported
+edge-065	read	nudi-b	zero_as_anusvara	20	{"malformed": [], "text": " ", "unknown": []}	5.6	passing characters are not reported
+edge-066	read	akruti		A0 EA F2 20 F2 39 B7	{"malformed": [[1, 2], [2, 3], [4, 5]], "text": " ೊ ೂ9ಲ", "unknown": []}	3.3	only syllables are normalized
+edge-067	read	nudi	zero_as_anusvara	E9 C9 C3 39 47	{"malformed": [[0, 2], [2, 3], [3, 4]], "text": "್ವೇ9ಉ", "unknown": []}	3.3	only syllables are normalized
+edge-068	read	akruti		42 F1 59 6B 64 39 03 A0 58 EE	{"malformed": [[0, 2], [2, 3], [4, 5], [5, 6], [9, 11]], "text": "್ಝೌಐಚಕ9\u0003 ್ಯರಿ", "unknown": [6]}	5.2	every white-space code starts no match outside a syllable
+edge-069	read	akruti	zero_as_anusvara	20 51 2B 58 B6 0A A0 E8	{"malformed": [[1, 3], [3, 5], [5, 7], [11, 14]], "text": " ್ನ್ಚ್ಯಲಿ\n ್ತೖ", "unknown": []}	5.2	every white-space code starts no match outside a syllable
+edge-070	read	akruti	zero_as_anusvara	0A F8 20 31 CB 6E B3 D2 FF	{"malformed": [[1, 3], [6, 9]], "text": "\n್ಕ 1Ëೠ್ಃ", "unknown": [4]}	5.5	modifiers come after the virama
+edge-071	read	shree-lipi		20 CE C1 E1 85 ED CA E6 E1 99 99 D0 31	{"malformed": [[3, 7], [9, 10]], "text": " ಶಿಯೆ್ಂಮೆಷ1", "unknown": []}	5.5	modifiers come after the virama
+edge-072	read	nudi-b	zero_as_anusvara	30 C8 BC 20 A6 D0 A6 30 20 A6 D0 A6 A2 CE	{"malformed": [[1, 2], [4, 5], [7, 8], [8, 9], [9, 10]], "text": "0ಷಪಿಯಂ ಯಜಳ", "unknown": []}	5.6	the zero lookahead skips the white-space refusal
+edge-073	read	nudi-b	zero_as_anusvara	68 A8 B0 73 EA 30 20 A6 D0 D4 EB 31 81 A6 D0 A6	{"malformed": [[3, 5], [11, 12]], "text": "h¨s್ತಂ ಯ್ಥ1ಯ", "unknown": [1, 2]}	5.6	the zero lookahead skips the white-space refusal
+edge-074	read	nudi	zero_as_anusvara	AA C9 C4 55 70 30 70 AE AF	{"malformed": [[2, 3], [9, 10]], "text": "ಮೆಗಠಿಂಠಿಲಲ", "unknown": []}	5.6	a vowel sign counts as a letter character
+edge-075	read	shree-lipi	zero_as_anusvara	75 77 30 C3 E6 6B E3 30 6D	{"malformed": [[0, 2]], "text": "್ಠಡಿಂಝೊಂಞ", "unknown": []}	5.6	a vowel sign counts as a letter character
+edge-076	read	shree-lipi	zero_as_anusvara	70 62 EF DD DD DD 6F C3 DC 6B E1 C3 DC 6B E1 0A	{"malformed": [[0, 1], [1, 7]], "text": "ಟಚಿಾಾಾ್‌ಟಝಝ\n", "unknown": []}	5.5	a visible virama before a consonant drawn as a subscript keeps a ZWNJ
+edge-077	read	shree-lipi	zero_as_anusvara	4F 85 D8 6D 51 58 CE DD E7	{"malformed": [[10, 13]], "text": "ಣ್ಹ್‌ಞಕಿಗಿಶಿೈ", "unknown": []}	5.5	a visible virama before a consonant drawn as a subscript keeps a ZWNJ
+edge-078	read	kan-eng	zero_as_anusvara	C4 DD A2	{"malformed": [], "text": "ರ್‌ಜ", "unknown": []}	5.5	a visible virama after ra alone keeps a ZWNJ before any consonant
+edge-079	read	nudi-b	zero_as_anusvara	A4 D0 FD C6 D0	{"malformed": [], "text": "ರ್‌ಶ", "unknown": []}	5.5	a visible virama after ra alone keeps a ZWNJ before any consonant
+edge-080	read	kan-eng	zero_as_anusvara	DA EB DD A2	{"malformed": [], "text": "ಕ್ರ್ಜ", "unknown": []}	5.5	ra alone has no virama before it
+edge-081	read	kan-eng	zero_as_anusvara	DA EB DD CB	{"malformed": [[4, 5]], "text": "ಕ್ರ್ಶ", "unknown": []}	5.5	ra alone has no virama before it
+edge-082	read	shree-lipi	zero_as_anusvara	B0 F9 CA E6 E1 85 79 EC 24 D5	{"malformed": [[0, 2], [2, 3], [3, 6], [7, 12]], "text": "್ನೖಮೆ್‌ರ್ಢ್ಸ", "unknown": []}	5.5	an arkavattu puts ra first for the ZWNJ
+edge-083	read	kan-eng	zero_as_anusvara	DA DD A2 C0	{"malformed": [], "text": "ಕ್‌ರ್ಜ", "unknown": []}	5.5	an arkavattu puts ra first for the ZWNJ
+edge-084	read	shree-lipi	zero_as_anusvara	9F 26 7B 0A 0A BA C3 EF 4C	{"malformed": [[6, 8]], "text": "ಬ-ಢಿ\n\n್ಬರ್ಔ", "unknown": []}	5.5	only a consonant letter takes the ZWNJ
+edge-085	read	nudi	zero_as_anusvara	67 EF 43	{"malformed": [], "text": "ರ್ಅ", "unknown": []}	5.5	only a consonant letter takes the ZWNJ
+edge-086	read	kan-eng	zero_as_anusvara	60 C4 C4 C8 71 71 4E	{"malformed": [[1, 2], [2, 6]], "text": "ಓರರ‍್ವqqN", "unknown": []}	5.5	ra drawn in full with a subscript keeps a ZWJ
+edge-087	read	shree-lipi	zero_as_anusvara	9F C3 52 69 03 EF	{"malformed": [[1, 5], [8, 9]], "text": "ಬರ‍್ಕಜಿ\u0003್", "unknown": [4]}	5.5	ra drawn in full with a subscript keeps a ZWJ
+edge-088	detect			98	{"layout": "nudi"}	7.2	malformed syllables count against a layout
+edge-089	detect			F3 55 77	{"layout": "kan-eng"}	7.2	malformed syllables count against a layout
+edge-090	detect			F0 A9 65 BE 52	{"layout": "shree-lipi"}	7.2	fewer Latin letters wins a tie
+edge-091	detect			DE 7C 7C F3 6F	{"layout": "akruti"}	7.2	fewer Latin letters wins a tie
+edge-092	detect			A5 7C 40 DB 09 31	{"layout": "kan-eng"}	7.2	fewer viramas wins a tie
+edge-093	detect			C5 6B E4 30 E4	{"layout": "akruti"}	7.2	fewer viramas wins a tie

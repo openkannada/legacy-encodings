@@ -18,9 +18,9 @@ class ProposalChart(unittest.TestCase):
     def test_known_differences_only(self):
         results = l2_03_068.check(l2_03_068.load_source(), kle.load_tables()["nudi"])
         differs = sorted({(cp, " ".join(f"{c:02X}" for c in codes)) for cp, _, codes, status, _ in results if status == "differs"})
-        self.assertEqual(differs, [(0x0CBC, "F3"), (0x0CBD, "73"), (0x0CC4, "F1")])
+        self.assertEqual(differs, [(0x0CBD, "73")])
         agrees = sum(1 for r in results if r[3] == "agrees")
-        self.assertEqual(agrees, 76)
+        self.assertEqual(agrees, 78)
         self.assertEqual(len(results), 82)
 
 

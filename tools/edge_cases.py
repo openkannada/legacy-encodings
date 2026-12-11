@@ -31,7 +31,10 @@ RULES = [
     ("5.2", "white space starts no match outside a syllable", "if match and is_white_space(code_char(codes[i])) and syllable is None:", "if False:"),
     ("5.3", "a second virama is rejected", "            if self.virama:\n                return False", "            if False:\n                return False"),
     ("5.3", "a second arkavattu is rejected", "            if self.arka:\n                return False", "            if False:\n                return False"),
-    ("5.3", "a mahaprana stroke on another letter is rejected", "            if first not in ASPIRATES:\n                return False", "            if first not in ASPIRATES:\n                return True"),
+    ("5.3", "a mahaprana stroke on another letter is reported", "        if first not in ASPIRATES:\n            return False", "        if first not in ASPIRATES:\n            return True"),
+    ("5.3", "a mahaprana stroke with nothing to turn is left out", "                unknown.extend(range(i, i + n))\n        elif syllable is not None:", "                unknown.extend(range(i, i + n))\n                out.append(glyphs)\n        elif syllable is not None:"),
+    ("5.3", "a second nukta is rejected", "            if self.nukta:\n                return False", "            if False:\n                return False"),
+    ("5.4", "a stray nukta is written", '            elif kind == "nukta":\n                stray = NUKTA', "            elif False:\n                stray = NUKTA"),
     ("5.3", "a subscript that carries a vowel sign signs the syllable", "            if sign:\n                self.signed = True", "            if sign:\n                self.signed = False"),
     ("5.3", "ignore entries write nothing", '        elif kind == "ignore":', "        elif False:"),
     ("5.3", "a literal closes the syllable", '        elif kind == "literal":\n            close()\n', '        elif kind == "literal":\n'),
@@ -40,7 +43,8 @@ RULES = [
     ("5.4", "a stray subscript is written with viramas", '            elif kind == "ottu":', "            elif False:"),
     ("5.5", "the cluster takes consonants joined by the virama", "        while end + 1 < len(letter) and", "        while False and end + 1 < len(letter) and"),
     ("5.5", "a final ra stays after the subscripts", "        if end >= 3 and letter[end - 2] == VIRAMA and letter[end - 1] == RA:", "        if False:"),
-    ("5.5", "the arkavattu is written first", '        s = (RA + VIRAMA if self.arka else "") + letter[:end]', '        s = letter[:end] + (RA + VIRAMA if self.arka else "")'),
+    ("5.5", "the arkavattu is written first", '        s = (RA + VIRAMA if self.arka else "") + letter[:1]', '        s = letter[:1] + (RA + VIRAMA if self.arka else "")'),
+    ("5.5", "the nukta follows the first letter", '+ letter[:1] + (NUKTA if self.nukta else "") + letter[1:end]', '+ (NUKTA if self.nukta else "") + letter[:end]'),
     ("5.5", "the syllable is normalized to NFC", '        s = unicodedata.normalize("NFC", s)', "        pass"),
     ("5.5", "a shape that needs a sign is malformed without one", "        valid = not (self.needs_sign and not self.signed)", "        valid = True"),
     ("5.5", "2 vowel signs are malformed", "        valid = valid and vowel_signs <= 1", "        valid = valid"),
@@ -48,6 +52,8 @@ RULES = [
     ("5.5", "a vowel sign with a virama is malformed", "        valid = valid and not (self.virama and vowel_signs)", "        valid = valid"),
     ("5.5", "a repeated modifier is malformed", '        valid = valid and not any(a == b and char_class(a) == "modifier" for a, b in zip(self.mods, self.mods[1:]))', "        valid = valid"),
     ("5.5", "marks on a vowel letter are malformed", "        valid = valid and not (on_vowel and (self.arka or self.signed or self.ottus))", "        valid = valid"),
+    ("5.5", "a nukta not on a consonant is malformed", 'or char_class(letter[:1] or " ") != "consonant"))', "or False))"),
+    ("5.5", "a nukta on ra drawn in full is malformed", "(self.nukta and (full_ra or", "(self.nukta and (False or"),
     ("5.5", "the malformed range includes the rejected codes", "        out.append(s + syllable.rejected)\n        if not valid:\n            malformed.append((start, length()))", "        out.append(s)\n        if not valid:\n            malformed.append((start, length()))\n        out.append(syllable.rejected)"),
     ("5.6", "zero as anusvara", '                if zero_as_anusvara and c == "0" and starts', '                if False and c == "0" and starts'),
     ("5.6", "zero as anusvara needs a letter or base next", '                if zero_as_anusvara and c == "0" and starts and', '                if zero_as_anusvara and c == "0" and'),
@@ -64,7 +70,7 @@ RULES = [
     ("5.5", "ra alone has no virama before it", "and not before[:-2].endswith((VIRAMA, ZWJ))", ""),
     ("5.5", "an arkavattu puts ra first for the ZWNJ", "            if syllable.arka:\n                head = RA", "            if False:\n                head = RA"),
     ("5.5", "only a consonant letter takes the ZWNJ", '        if follows_virama and char_class(head or " ") == "consonant":', "        if follows_virama:"),
-    ("5.5", "ra drawn in full with a subscript keeps a ZWJ", "        if letter[:end] == RA and self.ottus and not self.arka:", "        if False:"),
+    ("5.5", "ra drawn in full with a subscript keeps a ZWJ", "        if full_ra:\n            s += ZWJ", "        if False:\n            s += ZWJ"),
     ("7.2", "malformed syllables count against a layout", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown), latin, r.text.count(VIRAMA))"),
     ("7.2", "fewer Latin letters wins a tie", "        latin = sum(c.isascii() and c.isalpha() for c in r.text)", "        latin = 0"),
     ("7.2", "fewer viramas wins a tie", "        return (len(r.unknown) + len(r.malformed), latin, r.text.count(VIRAMA))", "        return (len(r.unknown) + len(r.malformed), latin, 0)"),
@@ -84,7 +90,8 @@ def mutant(old, new):
 
 # Inputs for rules random inputs rarely reach: ರ alone and a subscript ರ with a
 # visible virama before ಜ and ಶ, which Kan-Eng has no subscript for, ರ alone before
-# ಶ in Nudi B-Akshara, and a visible virama before ಜ and ಶ with an arkavattu.
+# ಶ in Nudi B-Akshara, a visible virama before ಜ and ಶ with an arkavattu, and a
+# Nudi vowel letter after ರ with a visible virama.
 PICKED = [
     ("kan-eng", [0xC4, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("kan-eng", [0xDA, 0xEB, 0xDD, 0xA2], {"zero_as_anusvara": True, "kannada_digits": False}),
@@ -92,6 +99,7 @@ PICKED = [
     ("kan-eng", [0xDA, 0xDD, 0xA2, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("kan-eng", [0xDA, 0xDD, 0xCB, 0xC0], {"zero_as_anusvara": True, "kannada_digits": False}),
     ("nudi-b", [0xA4, 0xD0, 0xFD, 0xC6, 0xD0], {"zero_as_anusvara": True, "kannada_digits": False}),
+    ("nudi", [0x67, 0xEF, 0x43], {"zero_as_anusvara": True, "kannada_digits": False}),
 ]
 
 

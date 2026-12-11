@@ -111,6 +111,7 @@ The file also carries the layout's `id`, `name`, `aliases`, `description`, examp
 | `arka` | The arkavattu: ರ್ written before the cluster. | Empty. |
 | `mod` | Anusvara or visarga added to the open syllable. | 1 modifier. |
 | `aspirate` | The mahaprana stroke: turns the open syllable's first consonant into its aspirate (section 3.1). | Empty. |
+| `nukta` | The nukta U+0CBC, 2 dots below the open syllable's first letter, as in ಫ಼ and ಜ಼. | Empty. |
 | `ignore` | A spacing glyph that carries no text. | Empty. |
 | `literal` | Punctuation, digits, Latin letters or spaces drawn as themselves. | The text it stands for. |
 
@@ -134,7 +135,7 @@ A table MUST follow these rules. `tools/tables.py check` tests every one of them
 5. A `sign` value is empty, 1 vowel sign, or the virama.
 6. A `letter` value starts with a vowel or a consonant.
 7. A `mod` value is 1 modifier.
-8. `arka`, `aspirate` and `ignore` have an empty value. A `literal` has a value; a `literal` that is not marked `read` has a value of exactly 1 character.
+8. `arka`, `aspirate`, `nukta` and `ignore` have an empty value. A `literal` has a value; a `literal` that is not marked `read` has a value of exactly 1 character.
 9. Only `sign` (with a value), `ottu`, `arka` and `aspirate` entries have an `on`, `with` or `after-ottu` preference, and its characters are single characters separated by spaces.
 10. Every value except a `letter` or `sign` value is in NFC.
 
@@ -163,7 +164,7 @@ At each position, the reader finds the **longest entry**: the entry with the mos
 
 ### 5.3 Syllables
 
-The reader keeps at most 1 **open syllable**, with these parts: its letter text, whether its shape needs a sign, whether it has a sign, its vowel signs in order, whether it has a virama, its subscript consonants in order, whether it has an arkavattu, its modifiers in order, and the codes it has rejected.
+The reader keeps at most 1 **open syllable**, with these parts: its letter text, whether its shape needs a sign, whether it has a sign, its vowel signs in order, whether it has a virama, its subscript consonants in order, whether it has an arkavattu, whether it has a nukta, its modifiers in order, and the codes it has rejected.
 
 Entries are applied as follows.
 
@@ -171,13 +172,14 @@ Entries are applied as follows.
 - `base`: the same, except that the new syllable needs a sign.
 - `ignore`: nothing.
 - `literal`: close the open syllable and write the value.
+- `aspirate`: if a syllable is open and the first character of its letter text is a plain consonant of a mahaprana pair, replace that character with its aspirate. Otherwise report the codes as unknown at their positions and write nothing for them: a stroke with no letter to turn draws only a stray tick beside the letter.
 - Any other kind, when a syllable is open, is added to it:
   - `sign` with the virama as its value: mark the syllable as having a sign. If it already has a virama, reject the codes; otherwise give it a virama.
   - `sign` with any other value: mark the syllable as having a sign and append the value to its vowel signs. An empty value, the head stroke, appends nothing.
   - `ottu`: append the consonants to its subscripts. If the value ends in a vowel sign, mark the syllable as having a sign and append that sign to its vowel signs.
   - `arka`: if the syllable already has an arkavattu, reject the codes; otherwise give it one.
   - `mod`: append the value to its modifiers.
-  - `aspirate`: if the first character of the letter text is a plain consonant of a mahaprana pair, replace it with its aspirate; otherwise reject the codes.
+  - `nukta`: if the syllable already has a nukta, reject the codes; otherwise give it one.
 - Any other kind, when no syllable is open, is a **stray mark** (section 5.4).
 
 Rejected codes are reported as unknown at their positions (section 6) and are kept, as their Windows-1252 characters, to be written after the syllable.
@@ -189,15 +191,16 @@ A mark with no syllable to join is written at once:
 - a `sign` with a value: write the value;
 - `mod`: write the value;
 - `ottu`: for each consonant, write the virama and the consonant; then write the vowel sign, if any;
+- `nukta`: write U+0CBC;
 
-and the written range is reported as malformed (section 6). A `sign` with an empty value, an `arka` or an `aspirate` with no syllable is reported as unknown at its positions, and its codes are written as their Windows-1252 characters.
+and the written range is reported as malformed (section 6). A `sign` with an empty value or an `arka` with no syllable is reported as unknown at its positions, and its codes are written as their Windows-1252 characters.
 
 ### 5.5 Closing a syllable
 
 A syllable is closed when another starts, when a `literal` or plain code is written, and at the end of the input. Its text is built in this order:
 
 1. ರ U+0CB0 and the virama, if it has an arkavattu;
-2. the **cluster** of the letter text (below);
+2. the **cluster** of the letter text (below), with the nukta U+0CBC after its first character if the syllable has one;
 3. ZWJ U+200D, if the cluster is ರ alone, the syllable has a subscript consonant and no arkavattu: ರ drawn in full with a subscript under it is ರ + ZWJ + virama in Unicode (section 12.8 of the Unicode Standard), while ರ + virama would be drawn as the arkavattu;
 4. the virama and the consonant, for each subscript consonant in order;
 5. the rest of the letter text after the cluster;
@@ -223,6 +226,7 @@ The text is normalized to NFC and written, followed by the rejected codes as the
 - the NFC text has more than 1 vowel sign;
 - it has a virama and the NFC text has a vowel sign, as in ತೆ್;
 - its letter text starts with a vowel, and it has an arkavattu, a sign or a subscript;
+- it has a nukta, and its letter text does not start with a consonant or its cluster is ರ drawn in full with a subscript (item 3);
 - the same modifier comes twice in a row in its modifiers, as in ಕಂಂ.
 
 The range of the written syllable, including the rejected codes after it, is reported as malformed.
@@ -259,11 +263,11 @@ In the Nudi layout:
 
 A conversion gives 3 results:
 
-- **text**: the Unicode text, with unknown codes kept as their Windows-1252 characters;
-- **unknown**: each code that could not be placed, with its position: codes with no entry and no passing meaning (section 5.6), rejected codes (section 5.3), and stray head strokes, arkavattus and mahaprana strokes (section 5.4);
+- **text**: the Unicode text, with unknown codes kept as their Windows-1252 characters, except mahaprana strokes with no letter to turn, which are left out (section 5.3);
+- **unknown**: each code that could not be placed, with its position: codes with no entry and no passing meaning (section 5.6), rejected codes (section 5.3), stray head strokes and arkavattus (section 5.4), and mahaprana strokes with no letter to turn (section 5.3);
 - **malformed**: each range of the output text that is not a valid syllable: stray marks (section 5.4) and malformed syllables (section 5.5).
 
-A conversion is **clean** when both lists are empty. A reader MUST NOT drop a code without a report, and MUST NOT change unknown codes into something else. The codes of a matched entry are not dropped: they stand for its value, which is empty for an `ignore` entry and takes in the leading space of an entry that starts with white space. Positions in the unknown list count codes from 0, and malformed ranges count Unicode code points of the output from 0, end excluded. A reader MAY report both in other units, such as UTF-8 bytes, if it says so; conformance tests use codes and code points.
+A conversion is **clean** when both lists are empty. A reader MUST NOT drop a code without a report, and MUST NOT change unknown codes into something else. The one unknown code left out of the text is a mahaprana stroke with no letter to turn, and it is still reported. The codes of a matched entry are not dropped: they stand for its value, which is empty for an `ignore` entry and takes in the leading space of an entry that starts with white space. Positions in the unknown list count codes from 0, and malformed ranges count Unicode code points of the output from 0, end excluded. A reader MAY report both in other units, such as UTF-8 bytes, if it says so; conformance tests use codes and code points.
 
 These reports are what make a conversion checkable: a reader that guesses silently gives text that looks right and is wrong.
 
@@ -317,7 +321,7 @@ A converter that does not conform SHOULD still publish its figures from `conform
 
 This section describes writing Unicode back into a layout, for documents that must still be printed in a legacy font. It is informative in this version; conformance cases for it are planned for a later revision of this draft.
 
-A writer splits the text into syllables and writes each one in the order typists stored it: the consonant shape, the vowel sign, the subscript consonants, ೃ and the length marks ೕ ೖ, the arkavattu, and then ಂ or ಃ. Entries marked `read` are never written. Where a layout has more than 1 entry for the same sign, subscript, arkavattu or mahaprana stroke, the writer uses the first entry whose preference holds for the syllable, or else the first entry with no preference. Where a layout has no entry for a subscript consonant, the writer splits the syllable before it, ending the first part with a visible virama; both read back as the same Unicode. A virama + ZWNJ before a consonant the layout draws as a subscript, or before any consonant after ರ on its own, is written as a visible virama and the full consonant, and ರ + ZWJ + virama as ರ and the subscript; both read back as written. Other zero-width joiners, the nukta and other characters a layout cannot write are reported, including the ZWJ of a ರ whose subscript the layout cannot draw.
+A writer splits the text into syllables and writes each one in the order typists stored it: the consonant shape, the nukta, the vowel sign, the subscript consonants, ೃ, ೄ and the length marks ೕ ೖ, the arkavattu, and then ಂ or ಃ. Entries marked `read` are never written. Where a layout has more than 1 entry for the same sign, subscript, arkavattu or mahaprana stroke, the writer uses the first entry whose preference holds for the syllable, or else the first entry with no preference. Where a layout has no entry for a subscript consonant, the writer splits the syllable before it, ending the first part with a visible virama; both read back as the same Unicode. A virama + ZWNJ before a consonant the layout draws as a subscript, or before any consonant after ರ on its own, is written as a visible virama and the full consonant, and ರ + ZWJ + virama as ರ and the subscript; both read back as written. The nukta is written only on the consonant the akshara's shape is drawn on, its first consonant, or after an arkavattu the consonant under it. Other zero-width joiners, a nukta on a vowel letter, on any other consonant, on a ರ drawn in full with a subscript or with no letter at all, a nukta in a layout with no `nukta` entry, and other characters a layout cannot write are reported, including the ZWJ of a ರ whose subscript the layout cannot draw.
 
 When a written result is clean, reading it back (section 5) gives the NFC form of the input.
 

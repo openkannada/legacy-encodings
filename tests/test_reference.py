@@ -50,6 +50,19 @@ class Clarifications(unittest.TestCase):
         r = kle.read(codes(hexes), TABLES[layout])
         self.assertEqual((r.text, r.unknown, [list(m) for m in r.malformed]), (text, unknown, malformed))
 
+    def test_the_nukta_follows_the_first_letter(self):
+        self.check("nudi", "64 F3 C0", "ಜ\u0cbc", [], [])
+        self.check("nudi", "50 C0 F3 F3", "ಕ\u0cbc\u00f3", [3], [])
+
+    def test_a_nukta_on_a_vowel_or_a_full_ra_is_malformed(self):
+        self.check("nudi", "4F F3", "ಔ\u0cbc", [], [[0, 2]])
+        self.check("nudi", "67 C0 F3 CC", "ರ\u0cbc\u200d\u0ccdಕ", [], [[0, 5]])
+        self.check("nudi", "20 F3", " \u0cbc", [], [[1, 2]])
+
+    def test_a_stroke_with_nothing_to_turn_is_reported_and_left_out(self):
+        self.check("nudi", "A4 C0 73", "ನಿ", [2], [])
+        self.check("nudi", "20 73 50 C0", " ಕ", [1], [])
+
     def test_no_break_space_starts_no_match_outside_a_syllable(self):
         self.check("akruti", "A0 58", "\u00a0\u0ccd\u0caf", [], [[1, 3]])
 
@@ -153,7 +166,7 @@ class Runner(unittest.TestCase):
         )
         r = self.run_with(script)
         self.assertEqual(r.returncode, 1, r.stderr)
-        self.assertIn("Edge cases: 82 of 82", r.stdout)
+        self.assertIn("Edge cases: 94 of 94", r.stdout)
         self.assertIn("Conforming (section 8): no.", r.stdout)
 
     def test_a_silent_converter_times_out(self):

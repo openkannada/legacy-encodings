@@ -19,7 +19,7 @@ SPEC_VERSION = "0.1.0-draft"
 KANNADI_URL = "https://github.com/openkannada/kannadi"
 KANNADI_DATA = "crates/kannadi/data"
 
-KINDS = {"letter", "base", "sign", "ottu", "arka", "mod", "aspirate", "ignore", "literal"}
+KINDS = {"letter", "base", "sign", "ottu", "arka", "mod", "aspirate", "nukta", "ignore", "literal"}
 WHITE_SPACE_CODES = {"09", "0A", "0B", "0C", "0D", "20", "A0"}
 VIRAMA = "್"
 
@@ -140,7 +140,7 @@ def check_value(kind, value, prefer, where):
     elif kind == "letter":
         if not value or classes[0] not in ("vowel", "consonant"):
             raise ValueError(f"{where}: letter value {value!r} must start with a vowel or consonant")
-    elif kind in ("arka", "aspirate", "ignore"):
+    elif kind in ("arka", "aspirate", "nukta", "ignore"):
         if value:
             raise ValueError(f"{where}: {kind} takes no value, found {value!r}")
     elif kind == "literal":
