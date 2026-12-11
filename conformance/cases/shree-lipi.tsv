@@ -1,4 +1,4 @@
-# Conformance cases for the shree-lipi layout, copied from kannadi 1d459e9.
+# Conformance cases for the shree-lipi layout, copied from kannadi a9110a9.
 # Columns: id, status, codes (hex, Windows-1252), expected Unicode, source.
 # status: verified (a Kannada reader checked the expected text), read (the expected
 # text was read against the codes rendered in the font, pending a Kannada reader),

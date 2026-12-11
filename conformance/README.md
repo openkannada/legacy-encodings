@@ -6,7 +6,7 @@ These tests show how closely a converter follows the specification, as accuracy 
 
 | Set | File | What it checks |
 |---|---|---|
-| Lines | `cases/<layout>.tsv` | 787 lines, 647 from public documents and 140 written for the tests: the converter's text against the expected text |
+| Lines | `cases/<layout>.tsv` | 791 lines, 651 from public documents and 140 written for the tests: the converter's text against the expected text |
 | Edge cases | `edge-cases.tsv` | 82 short inputs that reach the 41 rules listed in `tools/edge_cases.py`, from sections 3.3, 5 and 7.2, including the error reports |
 | Font names | `../tables/fonts.json` | 47 font names: layout, legacy flag and Kannada digit flag (section 7.1) |
 | Detection | the lines | the layout found from each whole line, and from its first 8, 16 and 32 codes (section 7.2) |

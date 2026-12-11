@@ -116,7 +116,7 @@ The file also carries the layout's `id`, `name`, `aliases`, `description`, examp
 
 ### 4.4 Preferences
 
-A preference tells a writer (section 9) which of several entries with the same meaning to use. Readers ignore preferences: an entry marked `read` is read like any other. The 1 exception is the subscript test of section 5.5, which counts only entries with no preference, as the writer does.
+A preference tells a writer (section 9) which of several entries with the same meaning to use. Readers ignore preferences: an entry marked `read` is read like any other. The 1 exception is the subscript test of section 5.5, which counts only `ottu` entries with no preference.
 
 - `on X Y ...`: use this entry when the syllable's consonant is one of the listed characters.
 - `with X Y ...`: use this entry when the syllable's vowel sign contains one of the listed characters.
@@ -205,7 +205,13 @@ A syllable is closed when another starts, when a `literal` or plain code is writ
 7. the virama, if it has one;
 8. its modifiers in order.
 
-A ZWNJ U+200C is written before the syllable's text when the syllable started right after another syllable was closed, the text written so far ends in the virama, and the first consonant of the syllable's text, after any mahaprana stroke (ರ when it has an arkavattu), is a consonant the layout **draws as a subscript**: it has an `ottu` entry whose value is that consonant alone and that has no preference. A visible virama typed before such a consonant is drawn on the page, and Unicode spells it virama + ZWNJ (section 12.8 of the Unicode Standard, "Explicit Virama"). Before a consonant the layout does not draw as a subscript, a visible virama was the only way to type the conjunct, so no ZWNJ is written.
+A ZWNJ U+200C is written before the syllable's text when all of these hold:
+
+1. the syllable started right after another syllable was closed, and the text written so far ends in the virama;
+2. the syllable's letter text, with any mahaprana stroke applied, starts with a consonant;
+3. either the text written so far ends in ರ + virama with neither a virama nor ZWJ U+200D before that ರ (**ರ on its own**), or the syllable's **head** is a consonant the layout **draws as a subscript**: it has an `ottu` entry whose value is that consonant alone and that has no preference. The head is ರ when the syllable has an arkavattu, and otherwise the consonant of item 2.
+
+A visible virama typed before a consonant the layout could draw as a subscript is drawn on the page, and Unicode spells it virama + ZWNJ (section 12.8 of the Unicode Standard, "Explicit Virama"). Before a consonant the layout does not draw as a subscript, a visible virama was the only way to type the conjunct, so no ZWNJ is written, except after ರ on its own, which could have been typed as the arkavattu. The ZWNJ is not part of the syllable's text, so a malformed range (section 6) does not include it.
 
 The **cluster** is the letter text's first character, extended while it is followed by the virama and a consonant. If the cluster then has at least 3 characters and ends in the virama and ರ, that final virama and ರ are left out of the cluster. So subscripts typed after ಕ್ಷಿ join after ಕ್ಷ, while subscripts typed after a letter ending in ್ರ go before it, because Unicode keeps ್ರ last.
 
@@ -290,7 +296,7 @@ Short text can read cleanly in more than 1 layout, so the choice grows surer wit
 
 ### 7.3 Measured accuracy
 
-On the 787 lines of the conformance cases, the method finds the right layout for every whole line. Counting only the lines longer than the snippet: from the first 32 codes it is right for 95 of 96 Nudi B-Akshara lines, 40 of 41 Kan-Eng lines and every line of the other layouts; from the first 8 codes, about 2 or 3 syllables, for 81.5% of Nudi B-Akshara and 85.4% of Kan-Eng lines, and 93.5% or more for the others. Most mistakes on short text choose Akruti for a bilingual layout. `conformance/RESULTS.md` has the details.
+On the 791 lines of the conformance cases, the method finds the right layout for every whole line. Counting only the lines longer than the snippet: from the first 32 codes it is right for 97 of 98 Nudi B-Akshara lines, 40 of 41 Kan-Eng lines and every line of the other layouts; from the first 8 codes, about 2 or 3 syllables, for 81.7% of Nudi B-Akshara and 85.4% of Kan-Eng lines, and 93.5% or more for the others. Most mistakes on short text choose Akruti for a bilingual layout. `conformance/RESULTS.md` has the details.
 
 ## 8. Conformance
 
@@ -311,7 +317,7 @@ A converter that does not conform SHOULD still publish its figures from `conform
 
 This section describes writing Unicode back into a layout, for documents that must still be printed in a legacy font. It is informative in this version; conformance cases for it are planned for a later revision of this draft.
 
-A writer splits the text into syllables and writes each one in the order typists stored it: the consonant shape, the vowel sign, the subscript consonants, ೃ and the length marks ೕ ೖ, the arkavattu, and then ಂ or ಃ. Entries marked `read` are never written. Where a layout has more than 1 entry for the same sign, subscript, arkavattu or mahaprana stroke, the writer uses the first entry whose preference holds for the syllable, or else the first entry with no preference. Where a layout has no entry for a subscript consonant, the writer splits the syllable before it, ending the first part with a visible virama; both read back as the same Unicode. A virama + ZWNJ before a consonant the layout draws as a subscript is written as a visible virama and the full consonant, and ರ + ZWJ + virama as ರ and the subscript; both read back as written. Other zero-width joiners, the nukta and other characters a layout cannot write are reported, including the ZWJ of a ರ whose subscript the layout cannot draw.
+A writer splits the text into syllables and writes each one in the order typists stored it: the consonant shape, the vowel sign, the subscript consonants, ೃ and the length marks ೕ ೖ, the arkavattu, and then ಂ or ಃ. Entries marked `read` are never written. Where a layout has more than 1 entry for the same sign, subscript, arkavattu or mahaprana stroke, the writer uses the first entry whose preference holds for the syllable, or else the first entry with no preference. Where a layout has no entry for a subscript consonant, the writer splits the syllable before it, ending the first part with a visible virama; both read back as the same Unicode. A virama + ZWNJ before a consonant the layout draws as a subscript, or before any consonant after ರ on its own, is written as a visible virama and the full consonant, and ರ + ZWJ + virama as ರ and the subscript; both read back as written. Other zero-width joiners, the nukta and other characters a layout cannot write are reported, including the ZWJ of a ರ whose subscript the layout cannot draw.
 
 When a written result is clean, reading it back (section 5) gives the NFC form of the input.
 

@@ -221,12 +221,12 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
         if syllable is None:
             return
         head = syllable.letter[:1]
-        if char_class(head or " ") == "consonant":
+        if follows_virama and char_class(head or " ") == "consonant":
             before = "".join(out)
             lone_ra = before.endswith(RA + VIRAMA) and not before[:-2].endswith((VIRAMA, ZWJ))
             if syllable.arka:
                 head = RA
-            if follows_virama and (lone_ra or head in table.subscripts):
+            if lone_ra or head in table.subscripts:
                 out.append(ZWNJ)
         s, valid = syllable.text(table.joins)
         start = length()

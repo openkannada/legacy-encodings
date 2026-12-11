@@ -1,11 +1,11 @@
 {
  "repository": "https://github.com/openkannada/kannadi",
- "commit": "1d459e90404bd6399cb0a2983cc096c0bc3519fd",
+ "commit": "a9110a9f2bdde264e10cd8efdcc06c3b3f4051d8",
  "cases": {
-  "nudi": 209,
+  "nudi": 211,
   "akruti": 125,
   "shree-lipi": 140,
-  "nudi-b": 190,
+  "nudi-b": 192,
   "kan-eng": 123
  }
 }
