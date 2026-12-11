@@ -8,11 +8,13 @@ Rerun on 11 December 2026 with the tables, cases and adapter at kannadi ab6fc8d:
 
 Rerun on 11 December 2026 with the tables, cases and adapter at kannadi a9110a9: a visible virama before a full consonant reads with a ZWNJ, and ರ drawn in full with a subscript reads as ರ + ZWJ + virama (section 5.5). 20 test lines gain a joiner. Nudi code 8A reads as the en dash and Nudi B-Akshara code 88 as ಊ, and 2 lines of each join the cases. The edge cases were drawn again for 41 rules, 6 of them for the joiners. The reference reader and kannadi give the same response to all 3,826 requests and to 82,500 random sequences, and both conform.
 
-Rerun on 11 December 2026 with the tables, cases and adapter at kannadi eb58d28: the Nudi table reads F3 as the nukta and F1 as ೄ, and a mahaprana stroke with no letter to turn is reported and left out of the text (sections 4.3 and 5.3). No test line changes. The edge cases were drawn again for 47 rules, 6 of them new, with 1 more picked input for a rule the new random inputs no longer reach. The reference reader and kannadi give the same response to all 3,838 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
+Rerun on 11 December 2026 with the tables, cases and adapter at kannadi eb58d28: the Nudi table reads F3 as the nukta and F1 as ೄ, and a mahaprana stroke with no letter to turn is reported and left out of the text (sections 4.3 and 5.3). No test line changes. The edge cases were drawn again for 47 rules, 6 of them new, with 1 more picked input for a rule the new random inputs no longer reach. The reference reader and kannadi give the same response to all 3,838 requests and to 82,500 random sequences, and both conform.
+
+Rerun on 12 December 2026 with the tables, cases and adapter at kannadi 1a3f0b5: ಆ with the single subscript ಯ, as in ಆ್ಯಸಿಡ್, is a valid syllable (section 5.5). No test line changes. The edge cases were drawn again for 48 rules, 1 of them new. The reference reader and kannadi give the same response to all 3,840 requests and to 82,500 random sequences, and both conform. The figures below are from this run.
 
 ## Reference reader and kannadi
 
-The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,838 of 3,838, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
+The Python reference reader (`reference/kle.py`), written from the specification, and kannadi give the same response to every request: 3,840 of 3,840, counting text, unknown positions, malformed ranges, detected layouts and font answers. On random code sequences with random options (`differential.py`, 5 seeds of 3,000 sequences per layout), 82,500 of 82,500 responses are the same. Both conform to section 8.
 
 | Layout | Lines | Exact | Exact, normalized | Character accuracy | Normalized | Clean | Layout found, whole line | First 8 codes | First 16 codes | First 32 codes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -25,7 +27,7 @@ The Python reference reader (`reference/kle.py`), written from the specification
 
 A snippet column counts the lines longer than the snippet.
 
-Font names: 47 of 47. Edge cases: 94 of 94.
+Font names: 47 of 47. Edge cases: 96 of 96.
 
 ### Reading these figures
 
