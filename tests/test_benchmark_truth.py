@@ -98,6 +98,20 @@ class Decide(unittest.TestCase):
         d = truth.decide({}, {"outputs": outs}, ocr("ಪೂರ್ಯಾ"))
         self.assertEqual(d["tier"], "C")
 
+    def test_the_codes_decide_a_joiner_the_outputs_differ_in(self):
+        # Nudi ತ ರ visible-virama ವಿ: the page draws ರ with a visible virama before a full ವಿ.
+        line = {"layout": "nudi", "codes": "76 C0 67 EF AB"}
+        outs = {"a": "ತರ\u200d್ವಿ", "z": "ತರ್\u200cವಿ"}
+        d = truth.decide(line, {"outputs": outs}, ocr("ತರ್ವಿ"))
+        self.assertEqual(d["expected"], "ತರ್‌ವಿ")
+        self.assertEqual(d["tier"], "A")
+
+    def test_no_output_with_the_coded_joiners_stays_unresolved(self):
+        line = {"layout": "nudi", "codes": "76 C0 67 EF AB"}
+        outs = {"a": "ತರ್ವಿ", "b": "ತರ‍್ವಿ"}
+        d = truth.decide(line, {"outputs": outs}, ocr("ತರ್ವಿ"))
+        self.assertEqual(d["tier"], "C")
+
     def test_digit_script_follows_the_font(self):
         outs = {"a": "ಸಂಖ್ಯೆ 12", "b": "ಸಂಖ್ಯೆ ೧೨"}
         d = truth.decide({"kannada_digits": True}, {"outputs": outs}, ocr("ಸಂಖ್ಯೆ 12"))
