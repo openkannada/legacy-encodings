@@ -7,7 +7,7 @@ These tests show how closely a converter follows the specification, as accuracy 
 | Set | File | What it checks |
 |---|---|---|
 | Lines | `cases/<layout>.tsv` | 791 lines, 651 from public documents and 140 written for the tests: the converter's text against the expected text |
-| Edge cases | `edge-cases.tsv` | 94 short inputs that reach the 47 rules listed in `tools/edge_cases.py`, from sections 3.3, 5 and 7.2, including the error reports |
+| Edge cases | `edge-cases.tsv` | 96 short inputs that reach the 48 rules listed in `tools/edge_cases.py`, from sections 3.3, 5 and 7.2, including the error reports |
 | Font names | `../tables/fonts.json` | 47 font names: layout, legacy flag and Kannada digit flag (section 7.1) |
 | Detection | the lines | the layout found from each whole line, and from its first 8, 16 and 32 codes (section 7.2) |
 
@@ -35,7 +35,7 @@ The headline figures count verified, read and written lines only.
 
 ### Edge cases
 
-`tools/edge_cases.py` breaks each of 47 rules of the reference reader in turn and keeps 2 random inputs whose result changes, or takes them from a short list of picked inputs when random ones do not reach the rule, so each of those rules is tested by at least 2 cases. The expected result of each, including the unknown positions and malformed ranges, comes from kannadi. A test checks that breaking any listed rule still fails at least 1 edge case. The cases also exercise the 2 reading options. A rule that is not in the list is not guaranteed a case; adding one means adding its mutation to the list.
+`tools/edge_cases.py` breaks each of 48 rules of the reference reader in turn and keeps 2 random inputs whose result changes, or takes them from a short list of picked inputs when random ones do not reach the rule, so each of those rules is tested by at least 2 cases. The expected result of each, including the unknown positions and malformed ranges, comes from kannadi. A test checks that breaking any listed rule still fails at least 1 edge case. The cases also exercise the 2 reading options. A rule that is not in the list is not guaranteed a case; adding one means adding its mutation to the list.
 
 ## The protocol
 
