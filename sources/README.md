@@ -10,15 +10,18 @@ The Nudi table (`tables/nudi.tsv`) comes from kannadi, which identified each gly
 
 | Result | Rows |
 |---|---|
-| Agrees with the Nudi table | 76 |
-| Differs | 3 |
+| Agrees with the Nudi table | 78 |
+| Differs | 1 |
 | Not assigned in Unicode as the proposal asked | 3 |
 
-The 3 differences:
+The table had no entry for 2 codes, which it now reads as the proposal does:
 
-- **U+0CBC nukta, code F3.** The table has no entry for F3. In the Nudi 01 k fonts embedded in the PDF and in Nudi 19 e, F3 is 2 small dots below the baseline with no advance: a nukta. The table should read F3 as the nukta. kannadi's reader does not yet accept a nukta from a legacy glyph, and section 4.3 has no kind for it, so this needs a specification change.
-- **U+0CC4 vowel sign ೄ, code F1.** The table has no entry for F1. F1 draws the ೃ shape (code C8) with a longer tail, the way ೄ is drawn. The table should read F1 as ೄ, as a `sign`.
-- **U+0CBD avagraha, code 73.** The proposal draws the avagraha with 73, which the table reads as the mahaprana stroke. 73 has no advance and sits on the glyph before it, so it is the mahaprana stroke, and the proposal borrowed its shape. The table is right; a standalone 73 stays unknown.
+- **U+0CBC nukta, code F3.** In the Nudi 01 k fonts embedded in the PDF and in Nudi 19 e, F3 is 2 small dots below the baseline with no advance: a nukta. The table reads it with the `nukta` kind of section 4.3.
+- **U+0CC4 vowel sign ೄ, code F1.** F1 draws the ೃ shape (code C8) with a longer tail, the way ೄ is drawn. The table reads it as a `sign`.
+
+The 1 difference:
+
+- **U+0CBD avagraha, code 73.** The proposal draws the avagraha with 73, which the table reads as the mahaprana stroke. 73 has no advance and sits on the glyph before it, so it is the mahaprana stroke, and the proposal borrowed its shape. The table is right; a standalone 73 is reported as unknown and left out of the text.
 
 The 3 rows not in Unicode are the proposal's stem glyph at U+0CBB (code C0, which the table reads as the head stroke), and diacritics it asked for at U+0CD4 and U+0CF9.
 
@@ -26,11 +29,9 @@ The 3 rows not in Unicode are the proposal's stem glyph at U+0CBB (code C0, whic
 
 Nudi text was typed on the KGP (Kannada Ganaka Parishat) phonetic layout. jquery.ime's rules for it, `rules/kn/kn-kgp.js` in [wikimedia/jquery.ime](https://github.com/wikimedia/jquery.ime) (checked at commit 4853ee466fd06b072f0743c36324a45d62156263), list what each key sequence types. `tools/kgp_repertoire.py` collects every Kannada character those rules can produce and checks that the reference reader writes it from some Nudi glyph, a pair or triple of vowel sign glyphs, or a digit:
 
-    KGP types 78 Kannada characters; the Nudi table reads 76.
-      not read: U+0CBC KANNADA SIGN NUKTA
-      not read: U+0CC4 KANNADA VOWEL SIGN VOCALIC RR
+    KGP types 78 Kannada characters; the Nudi table reads 78.
 
-These are the same 2 gaps the proposal shows.
+Before F3 and F1 were added, the nukta and ೄ were not read, the same 2 gaps the proposal showed.
 
 ## Kannada University's Kuvempu fonts
 

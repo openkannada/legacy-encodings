@@ -19,7 +19,7 @@
  "draws_latin": false,
  "source": {
   "repository": "https://github.com/openkannada/kannadi",
-  "commit": "a9110a9f2bdde264e10cd8efdcc06c3b3f4051d8",
+  "commit": "eb58d28e6c7baf406f88a1c5eb94197dbf91c76d",
   "path": "crates/kannadi/data/nudi.tsv"
  },
  "notes": [
@@ -716,6 +716,13 @@
   },
   {
    "codes": [
+    "F3"
+   ],
+   "kind": "nukta",
+   "value": ""
+  },
+  {
+   "codes": [
     "C0"
    ],
    "kind": "sign",
@@ -830,6 +837,13 @@
    "prefer": {
     "type": "after-ottu"
    }
+  },
+  {
+   "codes": [
+    "F1"
+   ],
+   "kind": "sign",
+   "value": "ೄ"
   },
   {
    "codes": [

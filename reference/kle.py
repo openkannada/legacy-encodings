@@ -16,6 +16,7 @@ ANUSVARA = "ಂ"
 RA = "ರ"
 ZWNJ = "\u200c"
 ZWJ = "\u200d"
+NUKTA = "\u0cbc"
 ASPIRATES = {"ಪ": "ಫ", "ಬ": "ಭ", "ಡ": "ಢ", "ದ": "ಧ"}
 ORDER = ["nudi", "akruti", "shree-lipi", "nudi-b", "kan-eng"]
 
@@ -127,6 +128,7 @@ class Syllable:
     virama: bool = False
     ottus: list = field(default_factory=list)
     arka: bool = False
+    nukta: bool = False
     mods: str = ""
     rejected: str = ""
 
@@ -159,13 +161,20 @@ class Syllable:
         if kind == "mod":
             self.mods += value
             return True
-        if kind == "aspirate":
-            first = self.letter[:1]
-            if first not in ASPIRATES:
+        if kind == "nukta":
+            if self.nukta:
                 return False
-            self.letter = ASPIRATES[first] + self.letter[1:]
+            self.nukta = True
             return True
         return False
+
+    def aspirate(self):
+        """Applies a mahaprana stroke (5.3); False if the first letter has no aspirate."""
+        first = self.letter[:1]
+        if first not in ASPIRATES:
+            return False
+        self.letter = ASPIRATES[first] + self.letter[1:]
+        return True
 
     def text(self, joins=()):
         """The syllable's text and whether it is well formed (5.5)."""
@@ -175,8 +184,9 @@ class Syllable:
             end += 2
         if end >= 3 and letter[end - 2] == VIRAMA and letter[end - 1] == RA:
             end -= 2
-        s = (RA + VIRAMA if self.arka else "") + letter[:end]
-        if letter[:end] == RA and self.ottus and not self.arka:
+        s = (RA + VIRAMA if self.arka else "") + letter[:1] + (NUKTA if self.nukta else "") + letter[1:end]
+        full_ra = letter[:end] == RA and self.ottus and not self.arka
+        if full_ra:
             s += ZWJ
         s += "".join(VIRAMA + o for o in self.ottus)
         signs = self.signs
@@ -190,6 +200,7 @@ class Syllable:
         valid = valid and vowel_signs <= 1
         valid = valid and not (self.virama and vowel_signs)
         valid = valid and not (on_vowel and (self.arka or self.signed or self.ottus))
+        valid = valid and not (self.nukta and (full_ra or char_class(letter[:1] or " ") != "consonant"))
         valid = valid and not any(a == b and char_class(a) == "modifier" for a, b in zip(self.mods, self.mods[1:]))
         return s, valid
 
@@ -278,6 +289,9 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
         elif kind == "literal":
             close()
             out.append(value)
+        elif kind == "aspirate":
+            if syllable is None or not syllable.aspirate():
+                unknown.extend(range(i, i + n))
         elif syllable is not None:
             if not syllable.add(e):
                 syllable.rejected += glyphs
@@ -286,6 +300,8 @@ def read(codes, table, zero_as_anusvara=True, kannada_digits=False):
             stray = None
             if kind in ("sign", "mod") and value:
                 stray = value
+            elif kind == "nukta":
+                stray = NUKTA
             elif kind == "ottu":
                 consonants = [c for c in value if char_class(c) == "consonant"]
                 stray = "".join(VIRAMA + c for c in consonants) + value[len(consonants) :]

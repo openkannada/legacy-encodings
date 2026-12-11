@@ -7,5 +7,5 @@ license = "MIT OR Apache-2.0"
 description = "kannadi behind the KLE conformance protocol"
 
 [dependencies]
-kannadi = { git = "https://github.com/openkannada/kannadi", rev = "a9110a9f2bdde264e10cd8efdcc06c3b3f4051d8" }
+kannadi = { git = "https://github.com/openkannada/kannadi", rev = "eb58d28e6c7baf406f88a1c5eb94197dbf91c76d" }
 serde_json = "1.0.154"
