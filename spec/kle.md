@@ -151,12 +151,12 @@ This section is normative. A reader MUST give the same text and the same reports
 
 The input is a sequence of glyph codes. Text taken from a word processor document or a web page is usually already a string: each of its characters stands for the code it has in Windows-1252, and the 5 codes Windows-1252 leaves undefined (81, 8D, 8F, 90, 9D) appear as U+0081, U+008D, U+008F, U+0090 and U+009D. A reader MUST map such a string back to codes through Windows-1252 before the steps below, or apply the steps to the characters directly, which gives the same result. A character with no Windows-1252 code, such as ಕ or U+3000, matches no entry: it is a plain code (section 5.6), written as itself, and reported as unknown unless it is a passing character. Both are passing characters (section 3.2).
 
-Text taken from a PDF needs the font's own encoding applied first. Getting codes out of a PDF is out of scope, but a few pitfalls are common enough to note:
+Text taken from a PDF needs the font's own encoding applied first. Getting codes out of a PDF is out of scope, but a few pitfalls are common enough to note. These notes are informative.
 
 - When Acrobat cannot keep a glyph at an undefined Windows-1252 code, it moves the glyph into a second copy of the font, which a text extractor reports as a separate run. Those runs belong back in the line at the original codes.
-- The glyph names `mu` and `macron` each have 2 code points, and ToUnicode maps of legacy fonts give either: U+03BC or U+00B5 for B5, U+02C9 or U+00AF for AF. In Nudi these are ಷ and ಲ, so both readings stand for the same code.
-- Ghostscript renumbers font subsets from code 1 and may leave glyphs out of the ToUnicode map. Standard glyph names in the font's `Differences` list, such as `macron` and `mu1`, still give the original codes.
-- A reader that rebuilds lines from glyph positions must count the character and word spacing (`Tc` and `Tw`) and the rotation of the text matrix. Acrobat Distiller draws each head stroke in a string of its own after justified text, and Word prints landscape pages with every line turned a quarter turn; a gap or line break read in the wrong place splits a syllable.
+- The Adobe Glyph List gives the glyph names `mu` and `macron` 2 code points each, and ToUnicode maps of legacy fonts use either: U+03BC or U+00B5 for B5, U+02C9 or U+00AF for AF. In Nudi these are ಷ and ಲ, so both readings give the same code.
+- Ghostscript renumbers font subsets from code 1 and may leave glyphs out of the ToUnicode map. The `Differences` array of the font's encoding still names those glyphs with standard names such as `macron` and `mu1`, and the Windows-1252 code of each name is the original code.
+- A reader that rebuilds lines from glyph positions has to count the character and word spacing (`Tc`, and `Tw`, which applies to code 32 only) and the rotation of the text matrix. In government PDFs, Acrobat Distiller draws each head stroke (C0 in Nudi) in a string of its own after justified text, and Word prints landscape pages with every line rotated 90 degrees by its text matrix; a gap or line break read in the wrong place splits a syllable.
 
 Below, a **position** is an index into the code sequence, starting at 0.
 
