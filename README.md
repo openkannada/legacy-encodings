@@ -75,7 +75,6 @@ Organizations that want to take part in the specification, such as KAGAPA or a g
 ## Related
 
 - [kannadi](https://github.com/openkannada/kannadi): the converter, library and CLI the tables come from.
-- [kannada-test-corpus](https://github.com/openkannada/kannada-test-corpus): indexes the conformance cases and the benchmark lines.
 - [kannada-ocr](https://github.com/openkannada/kannada-ocr): trained 1 of the 2 OCR models that chose the benchmark's expected texts.
 - [openkannada.org/nudi-to-unicode](https://openkannada.org/nudi-to-unicode/): convert Nudi and Baraha text in the browser.
 
